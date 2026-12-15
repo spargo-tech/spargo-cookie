@@ -1,0 +1,43 @@
+name: listing
+
+# Updates the WordPress.org listing without a new version: readme.txt (in trunk/ and in
+# the stable tag) and the images in .wordpress-org/ (icon, banner, screenshots).
+# Manual: Actions → listing → Run workflow.
+#
+# It is safe to run at any time: if any file other than readme.txt differs from what is
+# published, the action stops and publishes nothing. Code goes out with "release".
+#
+# Needs the same two secrets as "release": WPORG_SVN_USERNAME and WPORG_SVN_PASSWORD.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wordpress-org
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: The two secrets are set
+        env:
+          SVN_USERNAME: ${{ secrets.WPORG_SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.WPORG_SVN_PASSWORD }}
+        run: |
+          if [ -z "$SVN_USERNAME" ] || [ -z "$SVN_PASSWORD" ]; then
+            echo "::error::Set the secrets WPORG_SVN_USERNAME and WPORG_SVN_PASSWORD (Settings → Secrets and variables → Actions)."
+            exit 1
+          fi
+
+      - uses: 10up/action-wordpress-plugin-asset-update@2480306f6f693672726d08b5917ea114cb2825f7 # 2.2.0
+        env:
+          SVN_USERNAME: ${{ secrets.WPORG_SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.WPORG_SVN_PASSWORD }}
+          SLUG: spargo-cookie

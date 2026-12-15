@@ -1,0 +1,36 @@
+name: check
+
+# Plugin Check, WordPress.org's own tool, on the package exactly as users download it:
+# this repository minus what .distignore lists. It is the same check the submission
+# form runs. Warnings stay as annotations; it fails on errors.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  plugin-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+
+      # The folder must be named like the slug: Plugin Check activates it by name.
+      - name: The package as users download it
+        run: |
+          mkdir -p "$RUNNER_TEMP/package/spargo-cookie"
+          rsync -rc --exclude-from=.distignore ./ "$RUNNER_TEMP/package/spargo-cookie/"
+          (cd "$RUNNER_TEMP/package/spargo-cookie" && find . -type f | sort)
+
+      - uses: WordPress/plugin-check-action@10857da14b6c2246d15402b3e69f777edcf8c12e # v1.1.9
+        with:
+          build-dir: ${{ runner.temp }}/package/spargo-cookie

@@ -1,0 +1,85 @@
+name: release
+
+# Publishes Spargo Cookie to the WordPress.org plugin directory (SVN).
+# Manual, like every release: Actions → release → Run workflow.
+#
+# Secrets (set once by whoever owns the WordPress.org account):
+#   WPORG_SVN_USERNAME  the WordPress.org user name
+#   WPORG_SVN_PASSWORD  the "SVN password" generated in profiles.wordpress.org →
+#                       Account & Security (not the account password)
+#
+# What it does: checks that the version asked for is the one written in the plugin
+# header and in the readme's Stable tag, copies the package to trunk/, creates
+# tags/<version> and updates assets/ from .wordpress-org/. The package is this
+# repository minus what .distignore lists. A version that is already published is
+# never overwritten: the action says so and stops without touching anything.
+#
+# "Dry run" (on by default) does everything except the SVN commit, and needs no secrets.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to publish (the one written in the plugin, e.g. 1.6.2)"
+        required: true
+        type: string
+      dry_run:
+        description: "Dry run: prepare everything, publish nothing"
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wordpress-org
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: The version asked for is the plugin's
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          header=$(sed -n 's/^ \* Version:[[:space:]]*//p' spargo-cookie.php | tr -d '\r')
+          stable=$(sed -n 's/^Stable tag:[[:space:]]*//p' readme.txt | tr -d '\r')
+          echo "asked: $VERSION · header: $header · Stable tag: $stable"
+          if [ "$VERSION" != "$header" ] || [ "$VERSION" != "$stable" ]; then
+            echo "::error::The version asked for ($VERSION) is not the plugin's ($header) or the readme's ($stable)."
+            exit 1
+          fi
+
+      - name: A real release needs the two secrets
+        if: ${{ !inputs.dry_run }}
+        env:
+          SVN_USERNAME: ${{ secrets.WPORG_SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.WPORG_SVN_PASSWORD }}
+        run: |
+          if [ -z "$SVN_USERNAME" ] || [ -z "$SVN_PASSWORD" ]; then
+            echo "::error::Set the secrets WPORG_SVN_USERNAME and WPORG_SVN_PASSWORD (Settings → Secrets and variables → Actions)."
+            exit 1
+          fi
+
+      - name: What goes into the package
+        run: |
+          mkdir -p "$RUNNER_TEMP/package"
+          rsync -rc --exclude-from=.distignore ./ "$RUNNER_TEMP/package/"
+          (cd "$RUNNER_TEMP/package" && find . -type f | sort)
+
+      # The action installs Subversion itself when the image lacks it (since 2.3.0).
+      # It asks for both credentials even in a dry run, where nothing is committed and
+      # they are never used: a placeholder is enough there.
+      - uses: 10up/action-wordpress-plugin-deploy@54bd289b8525fd23a5c365ec369185f2966529c2 # 2.3.0
+        with:
+          dry-run: ${{ inputs.dry_run }}
+        env:
+          SVN_USERNAME: ${{ secrets.WPORG_SVN_USERNAME || (inputs.dry_run && 'dry-run') || '' }}
+          SVN_PASSWORD: ${{ secrets.WPORG_SVN_PASSWORD || (inputs.dry_run && 'dry-run') || '' }}
+          SLUG: spargo-cookie
+          VERSION: ${{ inputs.version }}

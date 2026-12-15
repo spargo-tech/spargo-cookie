@@ -1,0 +1,413 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Spargo Cookie 1.6.2\n"
+"Report-Msgid-Bugs-To: https://spargo.tech\n"
+"Language: it_IT\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Domain: spargo-cookie\n"
+
+msgid "Spargo Cookie"
+msgstr "Spargo Cookie"
+
+msgid "Site key"
+msgstr "Chiave del sito"
+
+msgid "Position in <head>"
+msgstr "Posizione nell'<head>"
+
+msgid "PixelYourSite"
+msgstr "PixelYourSite"
+
+msgid "Consent for PixelYourSite"
+msgstr "Consenso per PixelYourSite"
+
+msgid "You find it in %s: open your site, step 4 «Cookies and banner», then «Installation on the site». It is the value after ?site= in the line of code Spargo gives you."
+msgstr "La trovi in %s: apri il tuo sito, passo 4 «Cookie e banner», poi «Installazione sul sito». È il valore dopo ?site= nella riga di codice che Spargo ti dà."
+
+msgid "Spargo → Cookies and privacy"
+msgstr "Spargo → Cookie e privacy"
+
+msgid "Google Fonts"
+msgstr "Google Fonts"
+
+msgid "Serve Google Fonts from Spargo instead of Google (recommended)"
+msgstr "Fai arrivare i Google Fonts da Spargo invece che da Google (consigliato)"
+
+msgid "A font loaded from Google sends every visitor's IP address to Google before the banner can stop it. With this on, the fonts your theme or page builder loads arrive from Spargo, the same server as the banner, with the same names and weights: the site looks the same and Google receives nothing. Fonts written by hand into a theme file are not changed."
+msgstr "Un carattere caricato da Google manda a Google l'indirizzo IP di ogni visitatore prima che il banner possa fermarlo. Con questa opzione i caratteri che il tema o il costruttore di pagine caricano arrivano da Spargo, lo stesso server del banner, con gli stessi nomi e gli stessi pesi: il sito resta identico e Google non riceve niente. I caratteri scritti a mano in un file del tema non vengono cambiati."
+
+msgid "Move the banner script to the very top of <head> (recommended)"
+msgstr "Sposta lo script del banner in cima all'<head> (consigliato)"
+
+msgid "Blocking works only for what has not run yet. Themes often print a tag manager above wp_head(): with this on, the script is placed right after <head> on every public page (through the template output buffer of WordPress, touching nothing else). Turn it off only if it conflicts with another plugin."
+msgstr "Il blocco funziona solo su ciò che non è ancora partito. I temi spesso stampano un tag manager sopra wp_head(): con questa opzione lo script viene messo subito dopo <head> su ogni pagina pubblica (attraverso il buffer dei template di WordPress, senza toccare nient'altro). Spegnila solo se va in conflitto con un altro plugin."
+
+msgid "This needs WordPress 6.9 or later: on this site the script stays where wp_head() prints it."
+msgstr "Serve WordPress 6.9 o successivo: su questo sito lo script resta dove lo stampa wp_head()."
+
+msgid "PixelYourSite is installed. With the integration on, the pixels wait for the choice made in the Spargo banner, a refused category switches its pixels off (browser and server-side events), and PixelYourSite writes no cookie of its own until marketing has been consented."
+msgstr "PixelYourSite è installato. Con l'integrazione accesa i pixel aspettano la scelta fatta nel banner Spargo, una categoria rifiutata spegne i suoi pixel (browser ed eventi server-side) e PixelYourSite non scrive nessun cookie proprio finché il marketing non è stato consentito."
+
+msgid "In PixelYourSite → Consent, the option \"Enable AJAX filter values update\" is off. If your site uses a page cache, turn it on: otherwise a refusal saved by a visitor may not reach PixelYourSite on cached pages (the banner keeps blocking the trackers anyway)."
+msgstr "In PixelYourSite → Consent l'opzione «Enable AJAX filter values update» è spenta. Se il sito usa una cache di pagina, accendila: altrimenti un rifiuto salvato da un visitatore può non arrivare a PixelYourSite sulle pagine in cache (il banner continua comunque a bloccare i tracker)."
+
+msgid "On — follow the choice made in the Spargo banner (recommended)"
+msgstr "Accesa — segue la scelta fatta nel banner Spargo (consigliato)"
+
+msgid "Off — leave PixelYourSite to its own consent settings"
+msgstr "Spenta — lascia a PixelYourSite le sue impostazioni di consenso"
+
+msgid "Checked again."
+msgstr "Ricontrollato."
+
+msgid "A \"Cookie preferences\" link in your menu or footer"
+msgstr "Un link «Preferenze cookie» nel tuo menu o nel footer"
+
+msgid "The banner already shows its own 🍪 tab to reopen the preferences. If you also want a link of your own, either:"
+msgstr "Il banner mostra già la sua linguetta 🍪 per riaprire le preferenze. Se vuoi anche un link tuo, puoi:"
+
+msgid "add a custom link to a menu (Appearance → Menus) with the URL"
+msgstr "aggiungere a un menu (Aspetto → Menu) un link personalizzato con URL"
+
+msgid "or put the shortcode"
+msgstr "oppure inserire lo shortcode"
+
+msgid "in a page, a widget or the footer (attributes: text, class)."
+msgstr "in una pagina, un widget o il footer (attributi: text, class)."
+
+msgid "Other plugins"
+msgstr "Altri plugin"
+
+msgid "WP Consent API detected: every choice made in the banner is passed to the plugins that support it (WooCommerce, Site Kit, Burst, PixelYourSite…)."
+msgstr "WP Consent API rilevata: ogni scelta fatta nel banner viene passata ai plugin che la supportano (WooCommerce, Site Kit, Burst, PixelYourSite…)."
+
+msgid "If you install the free %s, every choice made in the banner is passed to the plugins that support it (WooCommerce, Site Kit, Burst, PixelYourSite…)."
+msgstr "Se installi la gratuita %s, ogni scelta fatta nel banner viene passata ai plugin che la supportano (WooCommerce, Site Kit, Burst, PixelYourSite…)."
+
+msgid "Whatever the plugin, the banner blocks the known trackers by itself: scripts, iframes (YouTube, maps), pixels and cookies wait for the choice, on every page, with no configuration."
+msgstr "Qualunque sia il plugin, il banner blocca da solo i tracker conosciuti: script, iframe (YouTube, mappe), pixel e cookie aspettano la scelta, su ogni pagina, senza configurare niente."
+
+msgid "Connected: Spargo knows this site (key %s). The banner is served on every public page, as the first tag of <head>."
+msgstr "Collegato: Spargo conosce questo sito (chiave %s). Il banner viene servito su ogni pagina pubblica, come primo tag dell'<head>."
+
+msgid "Spargo does not know the key %1$s: on your pages NO banner is shown and NOTHING is blocked. Create the site in %2$s, or fix the key below."
+msgstr "Spargo non conosce la chiave %1$s: sulle tue pagine NON compare nessun banner e NON viene bloccato niente. Crea il sito in %2$s oppure correggi la chiave qui sotto."
+
+msgid "Could not reach Spargo from this server (%s). This check runs from your hosting; the visitors' browsers load the banner directly from Spargo, so it may well be working — check again in a minute."
+msgstr "Impossibile raggiungere Spargo da questo server (%s). Questo controllo parte dal tuo hosting; i browser dei visitatori caricano il banner direttamente da Spargo, quindi può benissimo funzionare — ricontrolla tra un minuto."
+
+msgid "Checked %s ago."
+msgstr "Controllato %s fa."
+
+msgid "Check again"
+msgstr "Ricontrolla"
+
+msgid "You are not allowed to do this."
+msgstr "Non hai i permessi per farlo."
+
+msgid "Spargo Cookie is installed but has no site key yet: the banner is not shown."
+msgstr "Spargo Cookie è installato ma non ha ancora la chiave del sito: il banner non compare."
+
+msgid "Enter the site key"
+msgstr "Inserisci la chiave del sito"
+
+msgid "Settings"
+msgstr "Impostazioni"
+
+msgid "Cookie preferences"
+msgstr "Preferenze cookie"
+
+msgid "The site key is not valid: it is 6 to 40 characters, lowercase letters, digits and dashes only. Copy it from Spargo → Cookies and privacy (your site, step 4 «Cookies and banner», «Installation on the site»)."
+msgstr "La chiave del sito non è valida: è lunga da 6 a 40 caratteri, solo lettere minuscole, cifre e trattini. Copiala da Spargo → Cookie e privacy (il tuo sito, passo 4 «Cookie e banner», «Installazione sul sito»)."
+
+msgid "The Spargo server answered HTTP %d."
+msgstr "Il server Spargo ha risposto HTTP %d."
+
+msgid "Management key"
+msgstr "Chiave di gestione"
+
+msgid "Optional. Lets you change logo, colours, font and position of the banner from this page. Generate it in %s: open your site, step 4 «Cookies and banner», then «Settings» → «WordPress key». Spargo shows it once. Leave empty if you prefer to edit the appearance in Spargo only."
+msgstr "Facoltativa. Ti permette di cambiare logo, colori, carattere e posizione del banner da questa pagina. La generi in %s: apri il tuo sito, passo 4 «Cookie e banner», poi «Impostazioni» → «Chiave per WordPress». Spargo la mostra una volta sola. Lasciala vuota se preferisci regolare l'aspetto solo da Spargo."
+
+msgid "The management key is not valid: it starts with sck_ and is shown once, when you generate it in Spargo → Cookies and privacy (your site, step 4 «Cookies and banner», «Settings» → «WordPress key»)."
+msgstr "La chiave di gestione non è valida: inizia con sck_ e viene mostrata una volta sola, quando la generi in Spargo → Cookie e privacy (il tuo sito, passo 4 «Cookie e banner», «Impostazioni» → «Chiave per WordPress»)."
+
+msgid "The Spargo server answered HTTP %1$d %2$s"
+msgstr "Il server Spargo ha risposto HTTP %1$d %2$s"
+
+msgid "Banner appearance"
+msgstr "Aspetto del banner"
+
+msgid "Logo, colours, font and position can be changed from here. To do so, paste the management key of this site above. You generate it in Spargo → Cookies and privacy (your site, step 4 «Cookies and banner», «Settings» → «WordPress key»)."
+msgstr "Logo, colori, carattere e posizione si possono cambiare da qui. Per farlo, incolla qui sopra la chiave di gestione di questo sito. La generi in Spargo → Cookie e privacy (il tuo sito, passo 4 «Cookie e banner», «Impostazioni» → «Chiave per WordPress»)."
+
+msgid "Saved: the banner on your site uses the new appearance from now on."
+msgstr "Salvato: da adesso il banner sul tuo sito usa il nuovo aspetto."
+
+msgid "Spargo does not accept this management key: it may have been regenerated or revoked in Spargo. Generate a new one in Spargo → Cookies and privacy (your site, step 4 «Cookies and banner», «Settings» → «WordPress key») and paste it above."
+msgstr "Spargo non accetta questa chiave di gestione: potrebbe essere stata rigenerata o revocata in Spargo. Generane una nuova in Spargo → Cookie e privacy (il tuo sito, passo 4 «Cookie e banner», «Impostazioni» → «Chiave per WordPress») e incollala qui sopra."
+
+msgid "Could not read the banner appearance from Spargo (%s). Try again in a minute."
+msgstr "Non sono riuscito a leggere l'aspetto del banner da Spargo (%s). Riprova tra un minuto."
+
+msgid "What you set here is saved on Spargo and applies to the banner right away, on every page. Texts, categories and blocking rules are edited in Spargo, at step 4 «Cookies and banner» of your site."
+msgstr "Quello che imposti qui viene salvato su Spargo e vale subito per il banner, su ogni pagina. Testi, categorie e regole di blocco si modificano in Spargo, al passo 4 «Cookie e banner» del tuo sito."
+
+msgid "Logo"
+msgstr "Logo"
+
+msgid "Choose the banner logo"
+msgstr "Scegli il logo del banner"
+
+msgid "Choose from the media library"
+msgstr "Scegli dalla libreria media"
+
+msgid "Remove"
+msgstr "Togli"
+
+msgid "Optional. A small image (PNG, JPG, WebP or SVG) already in your media library, or any image URL."
+msgstr "Facoltativo. Un'immagine piccola (PNG, JPG, WebP o SVG) già nella tua libreria media, oppure l'URL di un'immagine qualsiasi."
+
+msgid "Button colour"
+msgstr "Colore dei pulsanti"
+
+msgid "Background"
+msgstr "Sfondo"
+
+msgid "Light"
+msgstr "Chiaro"
+
+msgid "Dark"
+msgstr "Scuro"
+
+msgid "Your colour"
+msgstr "Un tuo colore"
+
+msgid "Text colour"
+msgstr "Colore del testo"
+
+msgid "Automatic (the colour that reads best on the background)"
+msgstr "Automatico (il colore che si legge meglio sullo sfondo)"
+
+msgid "Position"
+msgstr "Posizione"
+
+msgid "Bottom"
+msgstr "In basso"
+
+msgid "Centre"
+msgstr "Al centro"
+
+msgid "Bottom left"
+msgstr "In basso a sinistra"
+
+msgid "Bottom right"
+msgstr "In basso a destra"
+
+msgid "Corners"
+msgstr "Angoli"
+
+msgid "Square"
+msgstr "Squadrati"
+
+msgid "Soft"
+msgstr "Morbidi"
+
+msgid "Round"
+msgstr "Tondi"
+
+msgid "Font"
+msgstr "Carattere"
+
+msgid "System"
+msgstr "Di sistema"
+
+msgid "Same as the site"
+msgstr "Lo stesso del sito"
+
+msgid "Serif"
+msgstr "Con grazie (serif)"
+
+msgid "Save appearance"
+msgstr "Salva l'aspetto"
+
+msgid "Not saved: Spargo does not accept this management key. Generate a new one in Spargo (your site, step 4 «Cookies and banner», «Settings» → «WordPress key») and paste it in the settings."
+msgstr "Non salvato: Spargo non accetta questa chiave di gestione. Generane una nuova in Spargo (il tuo sito, passo 4 «Cookie e banner», «Impostazioni» → «Chiave per WordPress») e incollala nelle impostazioni."
+
+msgid "Not saved: %s"
+msgstr "Non salvato: %s"
+
+msgid "Not configured yet. Spargo Cookie works through a Spargo account: that is where your site gets its key, its consent register and its cookie scan."
+msgstr "Non ancora configurato. Spargo Cookie funziona con un account Spargo: è lì che il tuo sito riceve la chiave, il registro dei consensi e la scansione dei cookie."
+
+msgid "The free plan covers one site, up to 3,000 visits a month: no card, no expiry."
+msgstr "Il piano gratuito copre un sito, fino a 3.000 visite al mese: senza carta e senza scadenza."
+
+msgid "Create your free account"
+msgstr "Crea l'account gratuito"
+
+msgid "I already have an account"
+msgstr "Ho già un account"
+
+msgid "Spargo creates your site and brings you back here with the key already saved."
+msgstr "Spargo crea il tuo sito e ti riporta qui con la chiave già salvata."
+
+msgid "Done: your site is connected to Spargo and its key is saved."
+msgstr "Fatto: il tuo sito è collegato a Spargo e la sua chiave è salvata."
+
+msgid "The connection with Spargo did not complete: the link lasts 30 minutes and works once. Click the button again."
+msgstr "Il collegamento con Spargo non si è concluso: il link vale 30 minuti e funziona una volta sola. Premi di nuovo il bottone."
+
+msgid "Spargo sent back a site key that is not valid. Click the button again, or paste the key below."
+msgstr "Spargo ha rimandato una chiave del sito non valida. Premi di nuovo il bottone, oppure incolla la chiave qui sotto."
+
+msgid "No Spargo account yet? %s."
+msgstr "Non hai ancora un account Spargo? %s."
+
+msgid "Free plan used up: %1$s of %2$s visits this month. On your pages NO banner is shown and NOTHING is blocked. The count starts again on %3$s; to turn the banner back on now, move to a paid plan in %4$s."
+msgstr "Piano gratuito esaurito: %1$s visite su %2$s questo mese. Sulle tue pagine NON compare nessun banner e NON viene bloccato niente. Il conteggio riparte il %3$s; per riaccendere subito il banner passa a un piano a pagamento in %4$s."
+
+msgid "Free plan used up for this month: on your pages NO banner is shown and NOTHING is blocked. The count starts again on the 1st of next month; to turn the banner back on now, move to a paid plan in %s."
+msgstr "Piano gratuito esaurito per questo mese: sulle tue pagine NON compare nessun banner e NON viene bloccato niente. Il conteggio riparte il primo del mese prossimo; per riaccendere subito il banner passa a un piano a pagamento in %s."
+
+msgid "WooCommerce is active: its order-attribution cookies (sbjs_*) wait for marketing consent too, with no other plugin needed."
+msgstr "WooCommerce è attivo: anche i suoi cookie di attribuzione degli ordini (sbjs_*) aspettano il consenso al marketing, senza bisogno di altri plugin."
+
+msgid "Tracking scripts"
+msgstr "Script di tracciamento"
+
+msgid "Hold tracking scripts on the server (recommended)"
+msgstr "Ferma gli script di tracciamento già sul server (consigliato)"
+
+msgid "A tracking script written into the page is downloaded by the browser before the banner can stop it, so its server receives the visitor's IP address even when the script never runs. With this on, the scripts your theme and plugins add, whose service needs consent, leave the server already held: the banner loads them only after the visitor accepts their category. The decision is the one the banner makes, with the rules and signatures of your site in Spargo."
+msgstr "Uno script di tracciamento scritto nella pagina viene scaricato dal browser prima che il banner possa fermarlo, quindi il suo server riceve l'indirizzo IP del visitatore anche se lo script non parte mai. Con questa opzione gli script che il tema e i plugin aggiungono, il cui servizio chiede il consenso, escono dal server già fermi: il banner li carica solo dopo che il visitatore ha accettato la loro categoria. La decisione è la stessa del banner, con le regole e le firme del tuo sito in Spargo."
+
+#. translators: 1: number of signatures, 2: how long ago, e.g. "5 mins"
+msgid "Signatures of your site from Spargo: %1$d, read %2$s ago."
+msgstr "Firme del tuo sito da Spargo: %1$d, lette %2$s fa."
+
+msgid "The signatures of your site have not arrived from Spargo yet: until they do, nothing is held on the server and the banner holds everything in the browser, as before. They are read by WP-Cron; on a site where WP-Cron does not run, opening this page reads them."
+msgstr "Le firme del tuo sito non sono ancora arrivate da Spargo: finché non arrivano, sul server non si ferma niente e il banner ferma tutto nel browser, come prima. Le legge WP-Cron; su un sito dove WP-Cron non gira, le legge l'apertura di questa pagina."
+
+msgid "Scripts written by hand into the theme (not added the WordPress way) are not changed here: the banner still holds them in the browser."
+msgstr "Gli script scritti a mano nel tema (non aggiunti nel modo di WordPress) qui non cambiano: li ferma comunque il banner, nel browser."
+
+# 1.4.0 — privacy policy, cookie policy e termini da Spargo LexAI
+msgid "Privacy Policy"
+msgstr "Privacy Policy"
+
+msgid "Cookie Policy"
+msgstr "Cookie Policy"
+
+msgid "Terms and Conditions"
+msgstr "Termini e condizioni"
+
+msgid "%s: not published yet. In Spargo → Cookies and privacy open your site and press «Publish on the site»: at step 3 «Your additions» for the privacy and cookie policy, at step 5 «Terms» for the terms. It appears here within an hour, or at once with «Update now» on the Spargo Cookie page. Only administrators see this line."
+msgstr "%s: non ancora pubblicata. In Spargo → Cookie e privacy apri il tuo sito e premi «Pubblica sul sito»: al passo 3 «Le tue aggiunte» per la privacy e la cookie policy, al passo 5 «Termini» per i termini. Compare qui entro un'ora, o subito con «Aggiorna ora» nella pagina Spargo Cookie. Questa riga la vedono solo gli amministratori."
+
+msgid "Privacy and cookie policy"
+msgstr "Privacy e cookie policy"
+
+msgid "The privacy policy, the cookie policy and the terms you publish in Spargo → Cookies and privacy can appear on this site by themselves. To turn this on, connect the site with «I already have an account» above, or paste the management key of the site. You generate it in Spargo → Cookies and privacy (your site, step 4 «Cookies and banner», «Settings» → «WordPress key»)."
+msgstr "La privacy policy, la cookie policy e i termini che pubblichi in Spargo → Cookie e privacy possono comparire da soli su questo sito. Per attivarlo collega il sito con «Ho già un account» qui sopra, oppure incolla la chiave di gestione del sito. La generi in Spargo → Cookie e privacy (il tuo sito, passo 4 «Cookie e banner», «Impostazioni» → «Chiave per WordPress»)."
+
+msgid "Asked Spargo again."
+msgstr "Richiesto di nuovo a Spargo."
+
+msgid "Pages created and published. The privacy page is now also the WordPress privacy policy page (Settings → Privacy). Add them to your footer menu so visitors find them."
+msgstr "Pagine create e pubblicate. La pagina della privacy ora è anche la pagina della privacy policy di WordPress (Impostazioni → Privacy). Aggiungile al menu del piè di pagina, così i visitatori le trovano."
+
+msgid "No page to create: every published document already has its page."
+msgstr "Nessuna pagina da creare: ogni documento pubblicato ha già la sua."
+
+msgid "Spargo does not accept the management key of this site any more, so the policies cannot be updated (the pages keep the last text received). Generate a new key in Spargo → Cookies and privacy (your site, step 4 «Cookies and banner», «Settings» → «WordPress key») and paste it above."
+msgstr "Spargo non accetta più la chiave di gestione di questo sito, quindi le policy non si possono aggiornare (le pagine tengono l'ultimo testo ricevuto). Genera una chiave nuova in Spargo → Cookie e privacy (il tuo sito, passo 4 «Cookie e banner», «Impostazioni» → «Chiave per WordPress») e incollala qui sopra."
+
+msgid "Could not reach Spargo to read the policies. The pages keep the last text received; the plugin tries again by itself."
+msgstr "Non è stato possibile raggiungere Spargo per leggere le policy. Le pagine tengono l'ultimo testo ricevuto; il plugin riprova da solo."
+
+msgid "Nothing published yet. In Spargo → Cookies and privacy open this site (same address as here): the privacy and cookie policy are written and published at step 3 «Your additions», the terms at step 5 «Terms», with «Publish on the site». They appear here within an hour, or at once with «Update now»."
+msgstr "Ancora niente di pubblicato. In Spargo → Cookie e privacy apri questo sito (stesso indirizzo di qui): la privacy e la cookie policy si scrivono e si pubblicano al passo 3 «Le tue aggiunte», i termini al passo 5 «Termini», con «Pubblica sul sito». Compaiono qui entro un'ora, o subito con «Aggiorna ora»."
+
+msgid "Open Cookies and privacy in Spargo"
+msgstr "Apri Cookie e privacy in Spargo"
+
+msgid "These are the versions you approved in Spargo → Cookies and privacy with «Publish on the site». When you publish again there, the pages here follow within an hour."
+msgstr "Sono le versioni che hai approvato in Spargo → Cookie e privacy con «Pubblica sul sito». Quando ripubblichi lì, le pagine qui si aggiornano entro un'ora."
+
+msgid "Document"
+msgstr "Documento"
+
+msgid "Languages and version"
+msgstr "Lingue e versione"
+
+msgid "Shortcode"
+msgstr "Shortcode"
+
+msgid "Page"
+msgstr "Pagina"
+
+msgid "%1$s v%2$d"
+msgstr "%1$s v%2$d"
+
+msgid "View"
+msgstr "Vedi"
+
+msgid "Edit"
+msgstr "Modifica"
+
+msgid "Last read from Spargo: %s."
+msgstr "Ultima lettura da Spargo: %s."
+
+msgid "Create the pages"
+msgstr "Crea le pagine"
+
+msgid "«Create the pages» publishes one page per document with its shortcode inside, and makes the privacy page the WordPress privacy policy page. You can also put the shortcodes in pages of your own; attribute lang=\"en\" for the English version."
+msgstr "«Crea le pagine» pubblica una pagina per documento con dentro il suo shortcode, e fa della pagina della privacy la pagina della privacy policy di WordPress. Puoi anche mettere gli shortcode in pagine tue; con l'attributo lang=\"en\" esce la versione inglese."
+
+msgid "Update now"
+msgstr "Aggiorna ora"
+msgid "Spargo has nothing published for this site any more: the site was deleted in Spargo → Cookies and privacy, or its address no longer matches this site. The pages keep the last text received. Publish again there, or remove the pages if you no longer want them."
+msgstr "Spargo non ha più niente di pubblicato per questo sito: il sito è stato cancellato in Spargo → Cookie e privacy, oppure il suo indirizzo non corrisponde più a questo sito. Le pagine tengono l'ultimo testo ricevuto. Ripubblica da lì, oppure togli le pagine se non le vuoi più."
+
+msgid "Spargo Cookie is the new name of Spargo Consent. Deactivate the old plugin: Spargo Cookie takes over at once, with its settings and its site key. You can then delete it."
+msgstr "Spargo Cookie è il nuovo nome di Spargo Consent. Disattiva il vecchio plugin: Spargo Cookie prende subito il suo posto, con le sue impostazioni e la sua chiave del sito. Poi puoi eliminarlo."
+
+msgid "Deactivate Spargo Consent"
+msgstr "Disattiva Spargo Consent"
+
+msgid "Spargo"
+msgstr "Spargo"
+
+msgid "This site is not connected to Spargo: until it is, this action records nothing and sends nothing to the CRM. Connect it from the Spargo Cookie page of WordPress, which also sets the management key."
+msgstr "Questo sito non è collegato a Spargo: finché non lo è, questa azione non registra niente e non manda niente al CRM. Collegalo dalla pagina Spargo Cookie di WordPress, che imposta anche la chiave di gestione."
+
+msgid "Open Spargo Cookie"
+msgstr "Apri Spargo Cookie"
+
+msgid "At every successful submission your server sends Spargo the proof of consent: who (the email, or the phone when there is no email), the exact text of each acceptance checkbox and whether it was ticked, the page and the form. The other fields, such as the message, are not sent."
+msgstr "A ogni invio riuscito il tuo server manda a Spargo la prova del consenso: chi (l'email, o il telefono se l'email non c'è), il testo esatto di ogni casella di accettazione e se era spuntata, la pagina e il modulo. Gli altri campi, come il messaggio, non vengono mandati."
+
+msgid "Email field ID"
+msgstr "ID del campo email"
+
+msgid "The ID is in the Advanced tab of each field. If the form has no field with this ID, the first Email field is used."
+msgstr "L'ID è nella scheda Avanzate di ogni campo. Se il modulo non ha un campo con questo ID, si usa il primo campo Email."
+
+msgid "Name field ID"
+msgstr "ID del campo nome"
+
+msgid "Phone field ID"
+msgstr "ID del campo telefono"
+
+msgid "Leave it empty to use the first Tel field of the form. The phone identifies the person only when there is no email."
+msgstr "Lascialo vuoto per usare il primo campo Tel del modulo. Il telefono identifica la persona solo quando l'email non c'è."
+
+msgid "Send the contact to the Spargo CRM"
+msgstr "Manda il contatto al CRM di Spargo"
+
+msgid "Name, email and phone of whoever submits the form go to the contacts of your Spargo CRM, with the consents given."
+msgstr "Nome, email e telefono di chi invia il modulo vanno fra i contatti del tuo CRM di Spargo, con i consensi dati."
