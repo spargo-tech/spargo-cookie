@@ -156,6 +156,7 @@ The plugin's settings and its copy of the policies (the pages it created stay, a
 2. A video on hold with its placeholder: one click turns on just that category.
 3. The scan of your site in Spargo: what it uses, sorted by category.
 4. The consent register: a receipt for every choice and a proof you can show.
+5. The Spargo Cookie page in WordPress: whether the site is connected, and the options of the plugin.
 
 == Changelog ==
 
