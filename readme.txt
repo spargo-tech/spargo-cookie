@@ -157,6 +157,7 @@ The plugin's settings and its copy of the policies (the pages it created stay, a
 3. The scan of your site in Spargo: what it uses, sorted by category.
 4. The consent register: a receipt for every choice and a proof you can show.
 5. The Spargo Cookie page in WordPress: whether the site is connected, and the options of the plugin.
+6. Your privacy policy on a page of your site: written in Spargo, shown by a shortcode. A professional draft to have reviewed.
 
 == Changelog ==
 
