@@ -69,7 +69,6 @@ Paid plans start at one site and are never switched off for going over their all
 
 = What it does not do (yet) =
 
-* **No IAB TCF.** If you show personalised ads with AdSense or Ad Manager in Europe, Google asks for a banner certified for the TCF: this one is not.
 * **Italian and English only.** The banner speaks these two languages.
 * **A script that has already started cannot be stopped.** That is why the banner goes first in the page. On WordPress older than 6.9, a tag written by hand in the theme above `wp_head()` starts before it.
 
@@ -141,6 +140,10 @@ In Spargo → Cookies and privacy → your site, step 4 «Cookies and banner» �
 = Can it show my privacy and cookie policy? =
 
 Yes, since 1.4.0. In Spargo → Cookies and privacy, open the site with the same address and press «Publish on the site»: at step 3 «Your additions» for the privacy and cookie policy, at step 5 «Terms» for the terms. Then, on the **Spargo Cookie** page, **Create the pages** publishes a Privacy Policy, a Cookie Policy and (if you published them) a Terms and Conditions page, and sets the WordPress privacy policy page. Or put `[spargo_privacy_policy]`, `[spargo_cookie_policy]`, `[spargo_terms]` where you want them. It needs the site's management key, which the connection button sets for you. The free plan includes the privacy and cookie policy for one site.
+
+= Is Spargo Cookie compatible with the IAB TCF? =
+
+Not at the moment. It will come in the future.
 
 = I have Spargo Consent installed. What do I do? =
 
