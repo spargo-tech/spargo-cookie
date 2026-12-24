@@ -64,7 +64,8 @@ final class Spargo_Consent_Frontend {
 	 * No async/defer: the script must run before the parser meets the first tracker.
 	 * The data-* attributes keep optimisation layers from deferring, delaying or
 	 * combining it (Cloudflare Rocket Loader, WP Rocket, LiteSpeed Cache, Autoptimize,
-	 * WP Fastest Cache, PageSpeed module).
+	 * WP Fastest Cache, PageSpeed module; since 1.6.4 NitroPack, WP-Optimize and Jetpack
+	 * Boost). The ones that only have a filter are in Spargo_Consent_Optimizers.
 	 *
 	 * @return array<string, string|bool>
 	 */
@@ -79,6 +80,9 @@ final class Spargo_Consent_Frontend {
 			'data-noptimize'          => '1',
 			'data-wpfc-render'        => 'false',
 			'data-pagespeed-no-defer' => true,
+			'nitro-exclude'           => true,
+			'data-no-delay-js'        => '1',
+			'data-jetpack-boost'      => 'ignore',
 		);
 		/**
 		 * Filters the attributes of the banner script tag.
@@ -99,7 +103,7 @@ final class Spargo_Consent_Frontend {
 			return '';
 		}
 		return Spargo_Consent_Head_First::MARK_OPEN . "\n"
-			. wp_get_script_tag( self::script_attributes() )
+			. Spargo_Consent_Optimizers::protect( wp_get_script_tag( self::script_attributes() ) )
 			. Spargo_Consent_Head_First::MARK_CLOSE . "\n";
 	}
 

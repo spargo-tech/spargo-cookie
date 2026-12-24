@@ -3,7 +3,7 @@
  * Plugin Name:       Spargo Cookie
  * Plugin URI:        https://spargosuite.com/prodotti/consent
  * Description:       Cookie banner that holds trackers until the visitor chooses (scripts, iframes, pixels, cookies), with Google Consent Mode v2 and a tamper-evident consent register, plus the privacy and cookie policy written in Spargo on your own pages. Connects your WordPress site to Spargo with one key. Needs a Spargo account: free for one site.
- * Version:           1.6.3
+ * Version:           1.6.4
  * Requires at least: 6.6
  * Requires PHP:      7.4
  * Author:            Spargo
@@ -76,7 +76,7 @@ if ( defined( 'SPARGO_CONSENT_FILE' ) ) {
 	return;
 }
 
-define( 'SPARGO_CONSENT_VERSION', '1.6.3' );
+define( 'SPARGO_CONSENT_VERSION', '1.6.4' );
 define( 'SPARGO_CONSENT_FILE', __FILE__ );
 define( 'SPARGO_CONSENT_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SPARGO_CONSENT_OPTION', 'spargo_consent_settings' );
@@ -93,6 +93,7 @@ require_once SPARGO_CONSENT_DIR . 'includes/class-spargo-consent-appearance.php'
 require_once SPARGO_CONSENT_DIR . 'includes/class-spargo-consent-frontend.php';
 require_once SPARGO_CONSENT_DIR . 'includes/class-spargo-consent-head-first.php';
 require_once SPARGO_CONSENT_DIR . 'includes/class-spargo-consent-flying-press.php';
+require_once SPARGO_CONSENT_DIR . 'includes/class-spargo-consent-optimizers.php';
 require_once SPARGO_CONSENT_DIR . 'includes/class-spargo-consent-google-fonts.php';
 require_once SPARGO_CONSENT_DIR . 'includes/class-spargo-consent-script-hold.php';
 require_once SPARGO_CONSENT_DIR . 'includes/class-spargo-consent-wp-consent-api.php';
@@ -106,6 +107,8 @@ Spargo_Consent_Frontend::init();
 Spargo_Consent_Head_First::init();
 // FlyingPress ignores the attributes of the script tag: it needs its own exclusions.
 Spargo_Consent_Flying_Press::init();
+// The optimisers with a filter instead of an attribute.
+Spargo_Consent_Optimizers::init();
 Spargo_Consent_Google_Fonts::init();
 Spargo_Consent_Script_Hold::init();
 Spargo_Consent_WP_Consent_API::init();
