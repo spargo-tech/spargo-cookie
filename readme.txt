@@ -4,7 +4,7 @@ Tags: cookie banner, cookie consent, gdpr, consent mode, privacy policy
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.6.2
+Stable tag: 1.6.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -125,7 +125,7 @@ You get an email at 80% and one when the allowance is reached. The banner keeps 
 
 Yes. An embedded video or map is a third-party iframe: it is held until the visitor consents to its category, and a placeholder box takes its place with a button that turns on just that category.
 
-= Does it work with page caching (WP Rocket, LiteSpeed, W3 Total Cache…)? =
+= Does it work with page caching (WP Rocket, LiteSpeed, FlyingPress, W3 Total Cache…)? =
 
 Yes. The banner runs in the visitor's browser, so a cached page behaves exactly like a fresh one. The script tag carries the attributes that keep optimisation plugins from deferring or delaying it. For PixelYourSite behind a page cache, turn on its "Enable AJAX filter values update" option (the settings page reminds you).
 
@@ -163,6 +163,9 @@ The plugin's settings and its copy of the policies (the pages it created stay, a
 6. Your privacy policy on a page of your site: written in Spargo, shown by a shortcode. A professional draft to have reviewed.
 
 == Changelog ==
+
+= 1.6.3 =
+* **FlyingPress.** With "Delay JavaScript" on, FlyingPress loaded the banner only at the visitor's first interaction, after a tag manager that was not delayed. The plugin now keeps its script out of delay, defer and minification by itself, with nothing to set in FlyingPress, and purges the FlyingPress page cache once after the update.
 
 = 1.6.2 =
 * The banner script is moved to the top of `<head>` through the template output buffer of WordPress 6.9 and later (`wp_template_enhancement_output_buffer`): the plugin no longer opens an output buffer of its own. On older WordPress versions the script stays where `wp_head()` prints it.
@@ -223,6 +226,9 @@ The plugin's settings and its copy of the policies (the pages it created stay, a
 * First release: banner script first in <head> (output-buffer relocation), PixelYourSite consent filters, WP Consent API bridge, "Cookie preferences" link and shortcode, site-key check.
 
 == Upgrade Notice ==
+
+= 1.6.3 =
+On sites with FlyingPress the banner loads at once again, instead of at the first interaction.
 
 = 1.6.2 =
 Moving the banner script to the top of <head> now uses WordPress's own template output buffer (WordPress 6.9 or later). Nothing to configure.

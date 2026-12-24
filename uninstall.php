@@ -16,6 +16,7 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
  */
 function spargo_consent_uninstall_site() {
 	delete_option( 'spargo_consent_settings' );
+	delete_option( 'spargo_consent_flying_press_purged' );
 	delete_transient( 'spargo_consent_status' );
 	delete_transient( 'spargo_consent_theme' );
 	delete_transient( 'spargo_consent_theme_error' );

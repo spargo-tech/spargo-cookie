@@ -26,7 +26,7 @@ final class Spargo_Consent_Former_Plugin {
 	 * The options the old uninstall.php deletes and this plugin still uses. Transients
 	 * and scheduled events are not kept: they come back by themselves.
 	 */
-	const OPTIONS = array( 'spargo_consent_settings', 'spargo_consent_policies', 'spargo_consent_policy_pages' );
+	const OPTIONS = array( 'spargo_consent_settings', 'spargo_consent_policies', 'spargo_consent_policy_pages', 'spargo_consent_flying_press_purged' );
 
 	/**
 	 * The options put aside, or null.
