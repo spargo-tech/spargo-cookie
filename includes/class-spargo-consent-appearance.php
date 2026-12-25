@@ -345,9 +345,9 @@ JS;
 		if ( '' === Spargo_Consent_Settings::site_key() ) {
 			return;
 		}
-		echo '<hr><h2>' . esc_html__( 'Banner appearance', 'spargo-cookie' ) . '</h2>';
+		echo '<h2>' . esc_html__( 'Banner appearance', 'spargo-cookie' ) . '</h2>';
 		if ( '' === self::manage_key() ) {
-			echo '<p>' . esc_html__( 'Logo, colours, font and position can be changed from here. To do so, paste the management key of this site above. You generate it in Spargo → Cookies and privacy (your site, step 4 «Cookies and banner», «Settings» → «WordPress key»).', 'spargo-cookie' ) . '</p>';
+			echo '<p>' . esc_html__( 'Logo, colours, font and position can be changed from here. To do so, paste the management key of this site in the Settings tab. You generate it in Spargo → Cookies and privacy (your site, step 4 «Cookies and banner», «Settings» → «WordPress key»).', 'spargo-cookie' ) . '</p>';
 			return;
 		}
 		$saved = isset( $_GET['theme'] ) ? sanitize_key( (string) $_GET['theme'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only.
@@ -356,7 +356,7 @@ JS;
 		}
 		$state = self::get();
 		if ( 'unauthorized' === $state['state'] ) {
-			echo '<div class="notice notice-error inline"><p>' . esc_html__( 'Spargo does not accept this management key: it may have been regenerated or revoked in Spargo. Generate a new one in Spargo → Cookies and privacy (your site, step 4 «Cookies and banner», «Settings» → «WordPress key») and paste it above.', 'spargo-cookie' ) . '</p></div>';
+			echo '<div class="notice notice-error inline"><p>' . esc_html__( 'Spargo does not accept this management key: it may have been regenerated or revoked in Spargo. Generate a new one in Spargo → Cookies and privacy (your site, step 4 «Cookies and banner», «Settings» → «WordPress key») and paste it in the Settings tab.', 'spargo-cookie' ) . '</p></div>';
 			return;
 		}
 		if ( 'ok' !== $state['state'] ) {
@@ -484,7 +484,10 @@ JS;
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified just above; values sanitized in sanitize_patch().
 		$patch = self::sanitize_patch( wp_unslash( $_POST ) );
 		$out   = self::save( $patch );
-		$args  = array( 'page' => Spargo_Consent_Admin::PAGE );
+		$args  = array(
+			'page' => Spargo_Consent_Admin::PAGE,
+			'tab'  => 'appearance',
+		);
 		if ( 'ok' === $out['state'] ) {
 			$args['theme'] = 'saved';
 		} else {

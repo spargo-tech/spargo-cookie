@@ -1,0 +1,62 @@
+/* Spargo Cookie: the «Summary» tab and the dashboard box. Colours and sizes of the WordPress
+   admin; the orange (#d74100) only on the figures. */
+.spargo-cookie-status{display:flex;align-items:baseline;gap:8px;margin:16px 0 0;font-size:14px}
+.spargo-cookie-status i{flex:none;width:10px;height:10px;border-radius:50%;background:#00a32a}
+.spargo-cookie-period{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 20px;margin:12px 0}
+.spargo-cookie-period .subsubsub{float:none;margin:0}
+.spargo-cookie-period p{margin:0;color:#646970}
+.spargo-cookie-box,.spargo-cookie-figures{background:#fff;border:1px solid #c3c4c7;margin:0 0 16px}
+.spargo-cookie-box{padding:16px 18px}
+.spargo-cookie-box h2{margin:0;font-size:14px;line-height:1.5}
+.spargo-cookie-box>:last-child{margin-bottom:0}
+.spargo-cookie-figures{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr}
+.spargo-cookie-figures>div{padding:16px 18px;border-left:1px solid #dcdcde}
+.spargo-cookie-figures>div:first-child{border-left:0}
+.spargo-cookie-figures span{display:block;font-weight:600;color:#1d2327}
+.spargo-cookie-figures strong{display:block;font-size:32px;line-height:1.3;color:#1d2327;font-variant-numeric:tabular-nums}
+.spargo-cookie-figures small{display:block;font-size:13px;color:#646970}
+.spargo-cookie-bar{height:8px;margin:4px 0 6px;border-radius:4px;background:#f0f0f1;overflow:hidden}
+.spargo-cookie-bar i{display:block;height:100%;background:#d74100}
+.spargo-cookie-offer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px}
+.spargo-cookie-offer>div{flex:1 1 420px}
+.spargo-cookie-offer p{margin:6px 0 0;max-width:80ch}
+.spargo-cookie-offer .spargo-cookie-price{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0}
+.spargo-cookie-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px}
+.spargo-cookie-legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0}
+.spargo-cookie-legend i{display:inline-block;width:11px;height:11px;margin-right:6px;border-radius:2px;vertical-align:-1px}
+.spargo-cookie-box .is-accept{background:#d74100}
+.spargo-cookie-box .is-reject{background:#3c434a}
+.spargo-cookie-box .is-custom{background:#f0a57f}
+.spargo-cookie-days{display:flex;align-items:flex-end;gap:4px;height:180px;margin:18px 0 0;padding:0;border-bottom:1px solid #c3c4c7;list-style:none}
+.spargo-cookie-days li{position:relative;display:flex;flex:1;flex-direction:column;justify-content:flex-end;gap:1px;min-width:0;height:100%;margin:0}
+.spargo-cookie-days i{display:block}
+.spargo-cookie-days b{display:none;position:absolute;bottom:102%;left:50%;z-index:2;padding:6px 9px;border-radius:4px;background:#1d2327;color:#fff;font-weight:400;font-size:12px;white-space:nowrap;transform:translateX(-50%)}
+.spargo-cookie-days li:hover{background:#f6f7f7}
+.spargo-cookie-days li:hover b{display:block}
+/* The first and the last days: the label stays inside the page. */
+.spargo-cookie-days li:nth-child(-n+4) b{left:0;transform:none}
+.spargo-cookie-days li:nth-last-child(-n+4) b{right:0;left:auto;transform:none}
+.spargo-cookie-axis{display:flex;justify-content:space-between;margin:6px 0 12px;color:#646970;font-size:12px}
+.spargo-cookie-box details table{margin-top:10px;max-width:640px}
+.spargo-cookie-box details td,.spargo-cookie-box details thead th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.spargo-cookie-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.spargo-cookie-rates{margin:12px 0 0}
+.spargo-cookie-rates div{display:grid;grid-template-columns:100px 1fr 46px;gap:12px;align-items:center;padding:5px 0}
+.spargo-cookie-rates dt,.spargo-cookie-rates dd{margin:0}
+.spargo-cookie-rates dd:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.spargo-cookie-tools strong{font-size:20px;color:#1d2327;font-variant-numeric:tabular-nums}
+.spargo-cookie-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.spargo-cookie-mini strong{display:block;font-size:22px;line-height:1.4;color:#1d2327;font-variant-numeric:tabular-nums}
+.spargo-cookie-mini small{color:#646970;font-size:12px}
+@media (max-width:960px){
+.spargo-cookie-figures{grid-template-columns:1fr 1fr}
+.spargo-cookie-figures>div:nth-child(odd){border-left:0}
+.spargo-cookie-figures>div:nth-child(n+3){border-top:1px solid #dcdcde}
+.spargo-cookie-two{grid-template-columns:1fr;gap:0}
+}
+@media (max-width:600px){
+.spargo-cookie-figures{grid-template-columns:1fr}
+.spargo-cookie-figures>div{border-left:0;border-top:1px solid #dcdcde}
+.spargo-cookie-figures>div:first-child{border-top:0}
+.spargo-cookie-days{gap:1px}
+}

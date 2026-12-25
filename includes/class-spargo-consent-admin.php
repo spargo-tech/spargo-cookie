@@ -275,7 +275,7 @@ final class Spargo_Consent_Admin {
 		echo '<p class="description">';
 		printf(
 			/* translators: %s: link to the Spargo app */
-			esc_html__( 'Optional. Lets you change logo, colours, font and position of the banner from this page. Generate it in %s: open your site, step 4 «Cookies and banner», then «Settings» → «WordPress key». Spargo shows it once. Leave empty if you prefer to edit the appearance in Spargo only.', 'spargo-cookie' ),
+			esc_html__( 'Optional. With it the visits and the choices of the site can be read here, and you can change logo, colours, font and position of the banner. Generate it in %s: open your site, step 4 «Cookies and banner», then «Settings» → «WordPress key». Spargo shows it once. Leave empty if you prefer to do it all in Spargo.', 'spargo-cookie' ),
 			'<a href="' . esc_url( self::app_link() ) . '" target="_blank" rel="noopener">' . esc_html__( 'Spargo → Cookies and privacy', 'spargo-cookie' ) . '</a>'
 		);
 		echo '</p>';
@@ -376,6 +376,49 @@ final class Spargo_Consent_Admin {
 	}
 
 	/**
+	 * The tabs of the page. Without a site key there are none: the only thing to do is connect.
+	 *
+	 * @return array<string, string>
+	 */
+	private static function tabs() {
+		return array(
+			'summary'    => __( 'Summary', 'spargo-cookie' ),
+			'settings'   => __( 'Settings', 'spargo-cookie' ),
+			'appearance' => __( 'Banner appearance', 'spargo-cookie' ),
+			'policies'   => __( 'Policies', 'spargo-cookie' ),
+		);
+	}
+
+	/**
+	 * The open tab: the one in the address, or the summary.
+	 *
+	 * @return string
+	 */
+	private static function current_tab() {
+		$tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only.
+		return array_key_exists( $tab, self::tabs() ) ? $tab : 'summary';
+	}
+
+	/**
+	 * The row of tabs.
+	 *
+	 * @param string $current Open tab.
+	 */
+	private static function render_tabs( $current ) {
+		echo '<nav class="nav-tab-wrapper" aria-label="' . esc_attr__( 'Spargo Cookie sections', 'spargo-cookie' ) . '">';
+		foreach ( self::tabs() as $tab => $label ) {
+			printf(
+				'<a class="nav-tab%s" href="%s"%s>%s</a>',
+				$tab === $current ? ' nav-tab-active' : '',
+				esc_url( self::page_url( array( 'tab' => $tab ) ) ),
+				$tab === $current ? ' aria-current="page"' : '',
+				esc_html( $label )
+			);
+		}
+		echo '</nav>';
+	}
+
+	/**
 	 * The page.
 	 */
 	public static function render_page() {
@@ -391,8 +434,35 @@ final class Spargo_Consent_Admin {
 			if ( $rechecked ) {
 				echo '<div class="notice notice-info is-dismissible"><p>' . esc_html__( 'Checked again.', 'spargo-cookie' ) . '</p></div>';
 			}
-			self::render_status();
+			$tab = 'settings';
+			if ( '' !== Spargo_Consent_Settings::site_key() ) {
+				$tab = self::current_tab();
+				self::render_tabs( $tab );
+			}
+			self::render_status( 'settings' !== $tab );
+			switch ( $tab ) {
+				case 'summary':
+					Spargo_Consent_Summary::render_tab();
+					break;
+				case 'appearance':
+					Spargo_Consent_Appearance::render_section();
+					break;
+				case 'policies':
+					Spargo_Consent_Policies::render_section();
+					break;
+				default:
+					self::render_settings();
+			}
 			?>
+		</div>
+		<?php
+	}
+
+	/**
+	 * The «Settings» tab: the options, the preferences link and the other plugins.
+	 */
+	private static function render_settings() {
+		?>
 			<form action="options.php" method="post">
 				<?php
 				settings_fields( 'spargo_consent' );
@@ -400,8 +470,6 @@ final class Spargo_Consent_Admin {
 				submit_button();
 				?>
 			</form>
-			<?php Spargo_Consent_Appearance::render_section(); ?>
-			<?php Spargo_Consent_Policies::render_section(); ?>
 			<hr>
 			<h2><?php esc_html_e( 'A "Cookie preferences" link in your menu or footer', 'spargo-cookie' ); ?></h2>
 			<p><?php esc_html_e( 'The banner already shows its own 🍪 tab to reopen the preferences. If you also want a link of your own, either:', 'spargo-cookie' ); ?></p>
@@ -427,15 +495,20 @@ final class Spargo_Consent_Admin {
 				<p><?php esc_html_e( 'WooCommerce is active: its order-attribution cookies (sbjs_*) wait for marketing consent too, with no other plugin needed.', 'spargo-cookie' ); ?></p>
 			<?php endif; ?>
 			<p><?php esc_html_e( 'Whatever the plugin, the banner blocks the known trackers by itself: scripts, iframes (YouTube, maps), pixels and cookies wait for the choice, on every page, with no configuration.', 'spargo-cookie' ); ?></p>
-		</div>
 		<?php
 	}
 
 	/**
 	 * The status box.
+	 *
+	 * @param bool $short One line while everything works: the full box is in the settings tab.
 	 */
-	private static function render_status() {
-		$status  = Spargo_Consent_Status::get();
+	private static function render_status( $short = false ) {
+		$status = Spargo_Consent_Status::get();
+		if ( $short && 'ok' === $status['state'] ) {
+			echo '<p class="spargo-cookie-status"><i aria-hidden="true"></i>' . esc_html__( 'Connected: the banner is on every public page of the site.', 'spargo-cookie' ) . '</p>';
+			return;
+		}
 		$key     = esc_html( $status['key'] );
 		$app     = '<a href="' . esc_url( self::app_link() ) . '" target="_blank" rel="noopener">' . esc_html__( 'Spargo → Cookies and privacy', 'spargo-cookie' ) . '</a>';
 		$buttons = '';
@@ -475,7 +548,7 @@ final class Spargo_Consent_Admin {
 				$class = 'notice-error';
 				$text  = sprintf(
 					/* translators: 1: site key, 2: link to the Spargo app */
-					__( 'Spargo does not know the key %1$s: on your pages NO banner is shown and NOTHING is blocked. Create the site in %2$s, or fix the key below.', 'spargo-cookie' ),
+					__( 'Spargo does not know the key %1$s: on your pages NO banner is shown and NOTHING is blocked. Create the site in %2$s, or fix the key in the Settings tab.', 'spargo-cookie' ),
 					'<code>' . $key . '</code>',
 					$app
 				);
@@ -529,7 +602,7 @@ final class Spargo_Consent_Admin {
 		}
 		check_admin_referer( 'spargo_consent_recheck' );
 		Spargo_Consent_Status::get( true );
-		wp_safe_redirect( self::page_url( array( 'rechecked' => '1' ) ) );
+		wp_safe_redirect( self::page_url( array( 'tab' => 'settings', 'rechecked' => '1' ) ) );
 		exit;
 	}
 
@@ -561,7 +634,7 @@ final class Spargo_Consent_Admin {
 	 * @return string[]
 	 */
 	public static function action_links( $links ) {
-		$settings = '<a href="' . esc_url( self::page_url() ) . '">' . esc_html__( 'Settings', 'spargo-cookie' ) . '</a>';
+		$settings = '<a href="' . esc_url( self::page_url( array( 'tab' => 'settings' ) ) ) . '">' . esc_html__( 'Settings', 'spargo-cookie' ) . '</a>';
 		array_unshift( $links, $settings );
 		return $links;
 	}

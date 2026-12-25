@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Spargo Cookie 1.6.4\n"
+"Project-Id-Version: Spargo Cookie 1.7.0\n"
 "Report-Msgid-Bugs-To: https://spargo.tech\n"
 "Language: it_IT\n"
 "MIME-Version: 1.0\n"
@@ -93,8 +93,8 @@ msgstr "Qualunque sia il plugin, il banner blocca da solo i tracker conosciuti: 
 msgid "Connected: Spargo knows this site (key %s). The banner is served on every public page, as the first tag of <head>."
 msgstr "Collegato: Spargo conosce questo sito (chiave %s). Il banner viene servito su ogni pagina pubblica, come primo tag dell'<head>."
 
-msgid "Spargo does not know the key %1$s: on your pages NO banner is shown and NOTHING is blocked. Create the site in %2$s, or fix the key below."
-msgstr "Spargo non conosce la chiave %1$s: sulle tue pagine NON compare nessun banner e NON viene bloccato niente. Crea il sito in %2$s oppure correggi la chiave qui sotto."
+msgid "Spargo does not know the key %1$s: on your pages NO banner is shown and NOTHING is blocked. Create the site in %2$s, or fix the key in the Settings tab."
+msgstr "Spargo non conosce la chiave %1$s: sulle tue pagine NON compare nessun banner e NON viene bloccato niente. Crea il sito in %2$s oppure correggi la chiave nella linguetta Impostazioni."
 
 msgid "Could not reach Spargo from this server (%s). This check runs from your hosting; the visitors' browsers load the banner directly from Spargo, so it may well be working — check again in a minute."
 msgstr "Impossibile raggiungere Spargo da questo server (%s). Questo controllo parte dal tuo hosting; i browser dei visitatori caricano il banner direttamente da Spargo, quindi può benissimo funzionare — ricontrolla tra un minuto."
@@ -129,8 +129,8 @@ msgstr "Il server Spargo ha risposto HTTP %d."
 msgid "Management key"
 msgstr "Chiave di gestione"
 
-msgid "Optional. Lets you change logo, colours, font and position of the banner from this page. Generate it in %s: open your site, step 4 «Cookies and banner», then «Settings» → «WordPress key». Spargo shows it once. Leave empty if you prefer to edit the appearance in Spargo only."
-msgstr "Facoltativa. Ti permette di cambiare logo, colori, carattere e posizione del banner da questa pagina. La generi in %s: apri il tuo sito, passo 4 «Cookie e banner», poi «Impostazioni» → «Chiave per WordPress». Spargo la mostra una volta sola. Lasciala vuota se preferisci regolare l'aspetto solo da Spargo."
+msgid "Optional. With it the visits and the choices of the site can be read here, and you can change logo, colours, font and position of the banner. Generate it in %s: open your site, step 4 «Cookies and banner», then «Settings» → «WordPress key». Spargo shows it once. Leave empty if you prefer to do it all in Spargo."
+msgstr "Facoltativa. Con questa chiave leggi qui le visite e le scelte del sito, e cambi logo, colori, carattere e posizione del banner. La generi in %s: apri il tuo sito, passo 4 «Cookie e banner», poi «Impostazioni» → «Chiave per WordPress». Spargo la mostra una volta sola. Lasciala vuota se preferisci fare tutto da Spargo."
 
 msgid "The management key is not valid: it starts with sck_ and is shown once, when you generate it in Spargo → Cookies and privacy (your site, step 4 «Cookies and banner», «Settings» → «WordPress key»)."
 msgstr "La chiave di gestione non è valida: inizia con sck_ e viene mostrata una volta sola, quando la generi in Spargo → Cookie e privacy (il tuo sito, passo 4 «Cookie e banner», «Impostazioni» → «Chiave per WordPress»)."
@@ -141,14 +141,14 @@ msgstr "Il server Spargo ha risposto HTTP %1$d %2$s"
 msgid "Banner appearance"
 msgstr "Aspetto del banner"
 
-msgid "Logo, colours, font and position can be changed from here. To do so, paste the management key of this site above. You generate it in Spargo → Cookies and privacy (your site, step 4 «Cookies and banner», «Settings» → «WordPress key»)."
-msgstr "Logo, colori, carattere e posizione si possono cambiare da qui. Per farlo, incolla qui sopra la chiave di gestione di questo sito. La generi in Spargo → Cookie e privacy (il tuo sito, passo 4 «Cookie e banner», «Impostazioni» → «Chiave per WordPress»)."
+msgid "Logo, colours, font and position can be changed from here. To do so, paste the management key of this site in the Settings tab. You generate it in Spargo → Cookies and privacy (your site, step 4 «Cookies and banner», «Settings» → «WordPress key»)."
+msgstr "Logo, colori, carattere e posizione si possono cambiare da qui. Per farlo, incolla la chiave di gestione di questo sito nella linguetta Impostazioni. La generi in Spargo → Cookie e privacy (il tuo sito, passo 4 «Cookie e banner», «Impostazioni» → «Chiave per WordPress»)."
 
 msgid "Saved: the banner on your site uses the new appearance from now on."
 msgstr "Salvato: da adesso il banner sul tuo sito usa il nuovo aspetto."
 
-msgid "Spargo does not accept this management key: it may have been regenerated or revoked in Spargo. Generate a new one in Spargo → Cookies and privacy (your site, step 4 «Cookies and banner», «Settings» → «WordPress key») and paste it above."
-msgstr "Spargo non accetta questa chiave di gestione: potrebbe essere stata rigenerata o revocata in Spargo. Generane una nuova in Spargo → Cookie e privacy (il tuo sito, passo 4 «Cookie e banner», «Impostazioni» → «Chiave per WordPress») e incollala qui sopra."
+msgid "Spargo does not accept this management key: it may have been regenerated or revoked in Spargo. Generate a new one in Spargo → Cookies and privacy (your site, step 4 «Cookies and banner», «Settings» → «WordPress key») and paste it in the Settings tab."
+msgstr "Spargo non accetta questa chiave di gestione: potrebbe essere stata rigenerata o revocata in Spargo. Generane una nuova in Spargo → Cookie e privacy (il tuo sito, passo 4 «Cookie e banner», «Impostazioni» → «Chiave per WordPress») e incollala nella linguetta Impostazioni."
 
 msgid "Could not read the banner appearance from Spargo (%s). Try again in a minute."
 msgstr "Non sono riuscito a leggere l'aspetto del banner da Spargo (%s). Riprova tra un minuto."
@@ -311,8 +311,8 @@ msgstr "%s: non ancora pubblicata. In Spargo → Cookie e privacy apri il tuo si
 msgid "Privacy and cookie policy"
 msgstr "Privacy e cookie policy"
 
-msgid "The privacy policy, the cookie policy and the terms you publish in Spargo → Cookies and privacy can appear on this site by themselves. To turn this on, connect the site with «I already have an account» above, or paste the management key of the site. You generate it in Spargo → Cookies and privacy (your site, step 4 «Cookies and banner», «Settings» → «WordPress key»)."
-msgstr "La privacy policy, la cookie policy e i termini che pubblichi in Spargo → Cookie e privacy possono comparire da soli su questo sito. Per attivarlo collega il sito con «Ho già un account» qui sopra, oppure incolla la chiave di gestione del sito. La generi in Spargo → Cookie e privacy (il tuo sito, passo 4 «Cookie e banner», «Impostazioni» → «Chiave per WordPress»)."
+msgid "The privacy policy, the cookie policy and the terms you publish in Spargo → Cookies and privacy can appear on this site by themselves. To turn this on, connect the site from the Summary tab, or paste the management key of the site in the Settings tab. You generate it in Spargo → Cookies and privacy (your site, step 4 «Cookies and banner», «Settings» → «WordPress key»)."
+msgstr "La privacy policy, la cookie policy e i termini che pubblichi in Spargo → Cookie e privacy possono comparire da soli su questo sito. Per attivarlo collega il sito dalla linguetta Riepilogo, oppure incolla la chiave di gestione del sito nella linguetta Impostazioni. La generi in Spargo → Cookie e privacy (il tuo sito, passo 4 «Cookie e banner», «Impostazioni» → «Chiave per WordPress»)."
 
 msgid "Asked Spargo again."
 msgstr "Richiesto di nuovo a Spargo."
@@ -323,8 +323,8 @@ msgstr "Pagine create e pubblicate. La pagina della privacy ora è anche la pagi
 msgid "No page to create: every published document already has its page."
 msgstr "Nessuna pagina da creare: ogni documento pubblicato ha già la sua."
 
-msgid "Spargo does not accept the management key of this site any more, so the policies cannot be updated (the pages keep the last text received). Generate a new key in Spargo → Cookies and privacy (your site, step 4 «Cookies and banner», «Settings» → «WordPress key») and paste it above."
-msgstr "Spargo non accetta più la chiave di gestione di questo sito, quindi le policy non si possono aggiornare (le pagine tengono l'ultimo testo ricevuto). Genera una chiave nuova in Spargo → Cookie e privacy (il tuo sito, passo 4 «Cookie e banner», «Impostazioni» → «Chiave per WordPress») e incollala qui sopra."
+msgid "Spargo does not accept the management key of this site any more, so the policies cannot be updated (the pages keep the last text received). Generate a new key in Spargo → Cookies and privacy (your site, step 4 «Cookies and banner», «Settings» → «WordPress key») and paste it in the Settings tab."
+msgstr "Spargo non accetta più la chiave di gestione di questo sito, quindi le policy non si possono aggiornare (le pagine tengono l'ultimo testo ricevuto). Genera una chiave nuova in Spargo → Cookie e privacy (il tuo sito, passo 4 «Cookie e banner», «Impostazioni» → «Chiave per WordPress») e incollala nella linguetta Impostazioni."
 
 msgid "Could not reach Spargo to read the policies. The pages keep the last text received; the plugin tries again by itself."
 msgstr "Non è stato possibile raggiungere Spargo per leggere le policy. Le pagine tengono l'ultimo testo ricevuto; il plugin riprova da solo."
@@ -411,3 +411,156 @@ msgstr "Manda il contatto al CRM di Spargo"
 
 msgid "Name, email and phone of whoever submits the form go to the contacts of your Spargo CRM, with the consents given."
 msgstr "Nome, email e telefono di chi invia il modulo vanno fra i contatti del tuo CRM di Spargo, con i consensi dati."
+
+msgid "Summary"
+msgstr "Riepilogo"
+
+msgid "Policies"
+msgstr "Policy"
+
+msgid "Spargo Cookie sections"
+msgstr "Sezioni di Spargo Cookie"
+
+msgid "Connected: the banner is on every public page of the site."
+msgstr "Collegato: il banner è su tutte le pagine pubbliche del sito."
+
+msgid "Your figures, here"
+msgstr "I tuoi numeri, qui"
+
+msgid "Visits, choices made in the banner and tools found on the site can be read on this page, without opening Spargo. This needs the management key of the site: connecting brings it here by itself."
+msgstr "Le visite, le scelte fatte sul banner e gli strumenti trovati sul sito si leggono in questa pagina, senza aprire Spargo. Serve la chiave di gestione del sito: col collegamento arriva da sola."
+
+msgid "Connect with Spargo"
+msgstr "Collega con Spargo"
+
+msgid "Spargo does not accept the management key of this site any more, so the figures cannot be read. The banner is not affected."
+msgstr "Spargo non accetta più la chiave di gestione di questo sito, quindi i numeri non si possono leggere. Il banner funziona lo stesso."
+
+msgid "Last %d days"
+msgstr "Ultimi %d giorni"
+
+msgid "Updated %s ago."
+msgstr "Aggiornato %s fa."
+
+msgid "Update"
+msgstr "Aggiorna"
+
+msgid "Could not read the figures from Spargo. The banner is not affected: try again in a few minutes."
+msgstr "Non è stato possibile leggere i numeri da Spargo. Il banner funziona lo stesso: riprova fra qualche minuto."
+
+msgid "Could not read the figures from Spargo now: these are the last ones received."
+msgstr "Adesso non è stato possibile leggere i numeri da Spargo: questi sono gli ultimi ricevuti."
+
+msgid "No monthly limit."
+msgstr "Nessun limite al mese."
+
+msgid "of %s included in the plan."
+msgstr "di %s comprese nel piano."
+
+msgid "The count starts again on %s."
+msgstr "Il conto riparte il %s."
+
+msgid "The visits of the free plan are finished. The banner works as usual for 48 hours from when they ran out, then it allows technical cookies only until the count starts again."
+msgstr "Le visite del piano gratuito sono finite. Il banner funziona come sempre per 48 ore da quando sono finite, poi lascia passare solo i cookie tecnici finché il conto non riparte."
+
+msgid "The visits of the free plan are finished: the banner allows technical cookies only, statistics and advertising stay off. A paid plan brings back the full banner within a minute."
+msgstr "Le visite del piano gratuito sono finite: il banner lascia passare solo i cookie tecnici, statistiche e pubblicità restano spente. Con un piano a pagamento il banner completo torna entro un minuto."
+
+msgid "Open Spargo"
+msgstr "Apri Spargo"
+
+msgid "Visits this month"
+msgstr "Visite di questo mese"
+
+msgid "Choices in the banner"
+msgstr "Scelte sul banner"
+
+msgid "Nobody has chosen yet in this period."
+msgstr "In questo periodo non ha ancora scelto nessuno."
+
+msgid "made by people, robots excluded"
+msgstr "fatte da persone, robot esclusi"
+
+msgid "Accept all"
+msgstr "Accettano tutto"
+
+msgid "Reject all"
+msgstr "Rifiutano tutto"
+
+msgid "Pick the categories"
+msgstr "Scelgono le categorie"
+
+msgid "Another %s picks the categories."
+msgstr "Un altro %s sceglie le categorie."
+
+msgid "Choices day by day"
+msgstr "Scelte giorno per giorno"
+
+msgid "The same figures in a table"
+msgstr "Gli stessi numeri in una tabella"
+
+msgid "Day"
+msgstr "Giorno"
+
+msgid "Statistics"
+msgstr "Statistiche"
+
+msgid "Marketing"
+msgstr "Marketing"
+
+msgid "Functional"
+msgstr "Funzionali"
+
+msgid "What visitors allow"
+msgstr "Che cosa accettano"
+
+msgid "It fills in with the first choices."
+msgstr "Si riempie con le prime scelte."
+
+msgid "Tools found on the site"
+msgstr "Strumenti trovati sul sito"
+
+msgid "Spargo has not scanned this site yet."
+msgstr "Spargo non ha ancora controllato questo sito."
+
+msgid "Decide in Spargo"
+msgstr "Decidi in Spargo"
+
+msgid "Last scan: %s."
+msgstr "Ultimo controllo: %s."
+
+msgid "Privacy policy and cookie policy"
+msgstr "Privacy policy e cookie policy"
+
+msgid "The plan of this site covers the banner. With the plan that adds the policies, Spargo writes the privacy policy, the cookie policy and the terms starting from the tools found on your site, and you publish them here. They are drafts to have reviewed by a lawyer."
+msgstr "Il piano di questo sito comprende il banner. Col piano che aggiunge le policy, Spargo scrive privacy policy, cookie policy e termini partendo dagli strumenti trovati sul tuo sito, e tu li pubblichi qui. Sono bozze da far leggere a un legale."
+
+msgid "€%s a month + VAT, banner included"
+msgstr "%s € al mese + IVA, banner compreso"
+
+msgid "Add the policies"
+msgstr "Aggiungi le policy"
+
+msgid "Choices, 30 days"
+msgstr "Scelte, 30 giorni"
+
+msgid "See everything"
+msgstr "Vedi tutto"
+
+msgid "%s choice"
+msgid_plural "%s choices"
+msgstr[0] "%s scelta"
+msgstr[1] "%s scelte"
+
+msgid "tool found by the last scan"
+msgid_plural "tools found by the last scan"
+msgstr[0] "strumento trovato dall'ultimo controllo"
+msgstr[1] "strumenti trovati dall'ultimo controllo"
+
+msgid "%s is still to be classified: it stays on hold until the visitor chooses."
+msgid_plural "%s are still to be classified: they stay on hold until the visitor chooses."
+msgstr[0] "%s è ancora da classificare: resta fermo finché il visitatore non sceglie."
+msgstr[1] "%s sono ancora da classificare: restano fermi finché il visitatore non sceglie."
+
+msgid "If you come back and the figures are still missing, Spargo already has a key for this site and does not send it again. Generate a new one there (your site, step 4 «Cookies and banner», «Settings» → «WordPress key») and paste it in the Settings tab."
+msgstr "Se torni qui e i numeri ancora non ci sono, Spargo ha già una chiave per questo sito e non la rimanda. Generane una nuova lì (il tuo sito, passo 4 «Cookie e banner», «Impostazioni» → «Chiave per WordPress») e incollala nella linguetta Impostazioni."

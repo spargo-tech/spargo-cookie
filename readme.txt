@@ -4,7 +4,7 @@ Tags: cookie banner, cookie consent, gdpr, consent mode, privacy policy
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.6.4
+Stable tag: 1.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,17 +23,18 @@ It is the WordPress connector of **Spargo**. The banner, the consent register an
 * Let Spargo **scan your site** and sort what it finds by category.
 * Send **Google Consent Mode v2** signals: *denied* before any tag, updated on the choice.
 * Keep a **register of every consent**, with a receipt code, CSV and JSON export and a sealed PDF proof.
-* Publish your **privacy policy, cookie policy and terms** on WordPress pages, written from the same scan.
+* See **visits, consents and refusals** on a page of your WordPress admin and in a dashboard box.
+* Publish your **privacy policy, cookie policy and terms** on WordPress pages, written from the same scan (with the plans that include them).
 * Record the **consents given in your forms** — Elementor Pro, or any form you switch on in Spargo.
 * Work together with **PixelYourSite, WooCommerce and WP Consent API**, and with the main cache plugins.
 
-And the basic setup is free: one site, no card, and it does not expire.
+And the banner is free on one site: no card, and it does not expire.
 
 = Cookie banner and blocking =
 
 * **On hold until consent.** Scripts, iframes (YouTube, Vimeo, Google Maps…), image pixels, `fetch`/XHR beacons and the cookies they write wait for the visitor's choice — the tags already in the page, the ones created later by JavaScript, and the ones your plugins add. Known trackers are recognised and labelled by category; unknown third parties are held too.
 * **Placeholders instead of holes.** A video or a map on hold shows a small box that explains why and lets the visitor turn on just that category, with one click.
-* **Equal buttons.** Accept all / Reject all / Preferences, closing counts as a refusal, usable from the keyboard, Italian and English.
+* **Equal buttons.** Accept all / Reject all / Preferences, closing counts as a refusal, usable from the keyboard, in Italian, English, French, German and Spanish.
 * **A 🍪 tab to change one's mind**, always visible, plus a link or a shortcode of yours if you prefer (`#spargo-consent`, `[spargo_consent_preferences]`).
 * **First in the page.** On WordPress 6.9 or later the plugin puts the banner script first in `<head>`, above any tag manager pasted into the theme, with the attributes that keep cache and optimisation plugins from deferring it. The scripts that plugins and themes enqueue leave the server already on hold.
 
@@ -46,9 +47,13 @@ And the basic setup is free: one site, no card, and it does not expire.
 
 = Privacy policy, cookie policy and terms =
 
-Since 1.4.0. Spargo writes them from the same scan that drives the banner, so the cookie policy names the services the banner holds. When you press «Publish on the site» in Spargo, the versions you published appear on WordPress through the shortcodes `[spargo_privacy_policy]`, `[spargo_cookie_policy]` and `[spargo_terms]` (attribute `lang="en"` for English), or on the pages the settings page creates for you with one button — which also sets the WordPress privacy policy page. Publish again and the pages follow within an hour. A version you have not published never reaches the site.
+They come with the paid plans that include the policies; the free plan is the banner. Spargo writes them from the same scan that drives the banner, so the cookie policy names the services the banner holds. When you press «Publish on the site» in Spargo, the versions you published appear on WordPress through the shortcodes `[spargo_privacy_policy]`, `[spargo_cookie_policy]` and `[spargo_terms]` (attribute `lang="en"` for English), or on the pages the settings page creates for you with one button — which also sets the WordPress privacy policy page. Publish again and the pages follow within an hour. A version you have not published never reaches the site.
 
 They are professional drafts: have them reviewed before you rely on them.
+
+= Your figures inside WordPress =
+
+Since 1.7.0. The **Summary** tab shows the visits of the month, how many people accept, refuse or pick the categories, day by day over 7, 30 or 90 days, what they allow and how many tools the last scan found. A small box on the dashboard shows the main three. They are the same figures as the statistics page in Spargo, robots excluded, and only totals.
 
 = Made for WordPress =
 
@@ -69,7 +74,7 @@ Paid plans start at one site and are never switched off for going over their all
 
 = What it does not do (yet) =
 
-* **Italian and English only.** The banner speaks these two languages.
+* **Five languages, not all of them.** Italian, English, French, German and Spanish: the banner follows the language of the page. On a page in another language it usually appears in English.
 * **A script that has already started cannot be stopped.** That is why the banner goes first in the page. On WordPress older than 6.9, a tag written by hand in the theme above `wp_head()` starts before it.
 
 == External services ==
@@ -77,6 +82,8 @@ Paid plans start at one site and are never switched off for going over their all
 This plugin is the connector to the cookie banner of **Spargo**, a service operated by Spargo (https://spargosuite.com). It does not work without it.
 
 On every public page the plugin loads the banner script from `https://consent.spargo.tech/cmp.js?site=<your site key>&via=wp&v=<plugin version>`. That request reaches Spargo's servers with the visitor's IP address and browser headers, like any script loaded from a CDN; the address also says that the banner was installed with this plugin and in which version, so that Spargo can tell you when the plugin needs an update. When a visitor makes a choice, the banner sends it to `https://consent.spargo.tech/consent/collect`: the categories chosen, a receipt code, the banner version, the page, the language, a shortened user agent and the IP address — which is hashed with a secret before being stored; the clear IP is never kept. This is the consent register the site owner can consult and export.
+
+On a page in French, German or Spanish the banner also downloads its texts from `https://consent.spargo.tech/lingua.json?l=<language>`. The address carries only the language: no site key, no choice, no cookie. As with any file, the request also brings the visitor's IP address and browser headers.
 
 In the visitor's browser the banner also checks whether it was loaded early enough to hold the other scripts of the page. When it finds that it was not — or when Spargo already lists your site as installed incorrectly, so that a fix shows up at once — it sends that verdict to `https://consent.spargo.tech/consent/install`: your site key, the banner version, the verdict, the loading state of the page, how many scripts came before the banner, the names of the known tracking tools that had already started, and the path of the page. Nothing about the visitor is in that message, and Spargo does not store the IP address it arrives from. It is how Spargo can tell you that the banner is installed too late. On a site installed correctly it is not sent.
 
@@ -93,6 +100,8 @@ To hold tracking scripts on the server (option on by default, since 1.3.3) the p
 If you paste a *management key* (optional, generated in Spargo at step 4 «Cookies and banner» of your site, «Settings» → «WordPress key»), the settings page also reads and writes the banner appearance — logo URL, colours, font, position, corners — through `https://api.spargo.tech/public/consent/sites/<your site key>/theme`. Those requests carry the management key, the appearance values you chose and your site's URL in the user agent; nothing about your visitors or your content.
 
 With a management key the plugin also reads the privacy policy, cookie policy and terms you published in Spargo → Cookies and privacy from `https://api.spargo.tech/public/consent/sites/<your site key>/policies` (since 1.4.0), in the background (WP-Cron), about once an hour, when you open the settings page if the copy is older than that, and when you press **Update now** or **Create the pages**. Those requests carry the management key and your site's URL in the user agent; nothing about your visitors. The texts are kept on your site, so your pages do not depend on Spargo being reachable.
+
+With a management key, when an administrator opens the **Summary** or **Policies** tab or the WordPress dashboard, the plugin also reads the figures of your site from `https://api.spargo.tech/public/consent/sites/<your site key>/riepilogo` (since 1.7.0), at most every 15 minutes for each period: visits of the month, number of choices by type and by day, tools found by the last scan, and whether your plan includes the policies. Those requests carry the management key, the period asked for and your site's URL in the user agent; the answer holds totals only, no visitor and no receipt code.
 
 If you use Elementor Pro and add the **Spargo** action to a form (since 1.6.0), each time a visitor submits that form and Elementor accepts it, your server sends to `https://api.spargo.tech/public/consent/sites/<your site key>/modulo`, with the management key: the form's identifier and name, the path of the page, the email or phone and the name taken from the fields you chose in the action, the text of each acceptance checkbox and whether it was ticked, whether the contact goes to the Spargo CRM (the switch of the action), the site language, the plugin version, and the visitor's IP address and user agent. Spargo hashes the IP address with a secret before storing it; the clear IP is never kept. The other fields of the form, such as the message, are not sent. Nothing is sent from forms without the action, nor without a management key. This is the consent register of the site's forms, which the site owner can consult in Spargo.
 
@@ -159,11 +168,16 @@ The plugin's settings and its copy of the policies (the pages it created stay, a
 2. A video on hold with its placeholder: one click turns on just that category.
 3. The scan of your site in Spargo: what it uses, sorted by category.
 4. The consent register: a receipt for every choice and a proof you can show.
-5. The Spargo Cookie page in WordPress: whether the site is connected, and the options of the plugin.
+5. The Spargo Cookie page in WordPress: visits this month, choices day by day and tools found. Sample figures.
 6. Your privacy policy on a page of your site: written in Spargo, shown by a shortcode. A professional draft to have reviewed.
 
 == Changelog ==
 
+= 1.7.0 =
+* **Your figures inside WordPress.** The Spargo Cookie page now opens on a **Summary**: visits of the month, choices made in the banner, how many people accept or refuse, day by day over 7, 30 or 90 days, what they allow and the tools found on the site. A box on the dashboard shows the main three. It needs the management key, which the connection with Spargo brings by itself.
+* **The page is divided into tabs**: Summary, Settings, Banner appearance, Policies. Nothing changed in the options and nothing has to be saved again.
+* **The banner speaks French, German and Spanish** besides Italian and English, and follows the language of the page (this comes from Spargo's server, so it applies to every version of the plugin).
+* Where the plan covers the banner only, the Summary and Policies tabs say so and show the plan that adds the policies.
 = 1.6.4 =
 * **NitroPack, WP-Optimize, Breeze and SiteGround Speed Optimizer.** With their options that delay or combine JavaScript, the banner was loaded at the visitor's first interaction, or later than the other scripts. The plugin now keeps its script out of those options by itself, with nothing to set.
 * **Jetpack Boost.** With "Defer Non-Essential JavaScript" on, the banner script stays at the top of the page instead of moving to the bottom.
@@ -232,6 +246,9 @@ The plugin's settings and its copy of the policies (the pages it created stay, a
 * First release: banner script first in <head> (output-buffer relocation), PixelYourSite consent filters, WP Consent API bridge, "Cookie preferences" link and shortcode, site-key check.
 
 == Upgrade Notice ==
+
+= 1.7.0 =
+Visits, consents and refusals on a page of your WordPress admin, with a box on the dashboard. The settings are where they were, in their own tab.
 
 = 1.6.4 =
 On sites with NitroPack, WP-Optimize, Breeze or SiteGround Speed Optimizer the banner loads at once. Empty the cache of that plugin once after the update.

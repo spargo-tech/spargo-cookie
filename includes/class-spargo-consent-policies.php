@@ -369,6 +369,7 @@ final class Spargo_Consent_Policies {
 			add_query_arg(
 				array(
 					'page'            => self::SETTINGS_PAGE,
+					'tab'             => 'policies',
 					'spargo_policies' => $what,
 				),
 				admin_url( 'admin.php' )
@@ -384,9 +385,9 @@ final class Spargo_Consent_Policies {
 		if ( '' === Spargo_Consent_Settings::site_key() ) {
 			return;
 		}
-		echo '<hr><h2 id="spargo-consent-policies">' . esc_html__( 'Privacy and cookie policy', 'spargo-cookie' ) . '</h2>';
+		echo '<h2 id="spargo-consent-policies">' . esc_html__( 'Privacy and cookie policy', 'spargo-cookie' ) . '</h2>';
 		if ( '' === Spargo_Consent_Appearance::manage_key() ) {
-			echo '<p>' . esc_html__( 'The privacy policy, the cookie policy and the terms you publish in Spargo → Cookies and privacy can appear on this site by themselves. To turn this on, connect the site with «I already have an account» above, or paste the management key of the site. You generate it in Spargo → Cookies and privacy (your site, step 4 «Cookies and banner», «Settings» → «WordPress key»).', 'spargo-cookie' ) . '</p>';
+			echo '<p>' . esc_html__( 'The privacy policy, the cookie policy and the terms you publish in Spargo → Cookies and privacy can appear on this site by themselves. To turn this on, connect the site from the Summary tab, or paste the management key of the site in the Settings tab. You generate it in Spargo → Cookies and privacy (your site, step 4 «Cookies and banner», «Settings» → «WordPress key»).', 'spargo-cookie' ) . '</p>';
 			return;
 		}
 
@@ -411,12 +412,16 @@ final class Spargo_Consent_Policies {
 		if ( 'empty' === $state ) {
 			echo '<div class="notice notice-warning inline"><p>' . esc_html__( 'Spargo has nothing published for this site any more: the site was deleted in Spargo → Cookies and privacy, or its address no longer matches this site. The pages keep the last text received. Publish again there, or remove the pages if you no longer want them.', 'spargo-cookie' ) . '</p></div>';
 		} elseif ( 'unauthorized' === $state ) {
-			echo '<div class="notice notice-error inline"><p>' . esc_html__( 'Spargo does not accept the management key of this site any more, so the policies cannot be updated (the pages keep the last text received). Generate a new key in Spargo → Cookies and privacy (your site, step 4 «Cookies and banner», «Settings» → «WordPress key») and paste it above.', 'spargo-cookie' ) . '</p></div>';
+			echo '<div class="notice notice-error inline"><p>' . esc_html__( 'Spargo does not accept the management key of this site any more, so the policies cannot be updated (the pages keep the last text received). Generate a new key in Spargo → Cookies and privacy (your site, step 4 «Cookies and banner», «Settings» → «WordPress key») and paste it in the Settings tab.', 'spargo-cookie' ) . '</p></div>';
 		} elseif ( 'ok' !== $state ) {
 			echo '<div class="notice notice-warning inline"><p>' . esc_html__( 'Could not reach Spargo to read the policies. The pages keep the last text received; the plugin tries again by itself.', 'spargo-cookie' ) . '</p></div>';
 		}
 
 		if ( empty( $docs ) ) {
+			// The plan of the site may cover the banner only: then the first step is not to publish.
+			if ( Spargo_Consent_Summary::render_offer( Spargo_Consent_Summary::get( Spargo_Consent_Summary::DEFAULT_PERIOD )['data'] ) ) {
+				return;
+			}
 			printf(
 				'<p>%s</p><p><a class="button" href="%s" target="_blank" rel="noopener">%s</a></p>',
 				esc_html__( 'Nothing published yet. In Spargo → Cookies and privacy open this site (same address as here): the privacy and cookie policy are written and published at step 3 «Your additions», the terms at step 5 «Terms», with «Publish on the site». They appear here within an hour, or at once with «Update now».', 'spargo-cookie' ),

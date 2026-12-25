@@ -21,6 +21,10 @@ function spargo_consent_uninstall_site() {
 	delete_transient( 'spargo_consent_theme' );
 	delete_transient( 'spargo_consent_theme_error' );
 	delete_transient( 'spargo_consent_blocking' );
+	// 1.7.0: the figures of the summary, one copy per period.
+	foreach ( array( 7, 30, 90 ) as $spargo_consent_days ) {
+		delete_transient( 'spargo_consent_summary_' . $spargo_consent_days );
+	}
 	wp_clear_scheduled_hook( 'spargo_consent_refresh_blocking' );
 	// 1.4.0: the copy of the published policies. The pages created by «Create the pages» are content of the site and stay.
 	delete_option( 'spargo_consent_policies' );
