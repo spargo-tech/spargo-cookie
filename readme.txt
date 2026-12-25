@@ -34,7 +34,7 @@ And the banner is free on one site: no card, and it does not expire.
 
 * **On hold until consent.** Scripts, iframes (YouTube, Vimeo, Google Maps…), image pixels, `fetch`/XHR beacons and the cookies they write wait for the visitor's choice — the tags already in the page, the ones created later by JavaScript, and the ones your plugins add. Known trackers are recognised and labelled by category; unknown third parties are held too.
 * **Placeholders instead of holes.** A video or a map on hold shows a small box that explains why and lets the visitor turn on just that category, with one click.
-* **Equal buttons.** Accept all / Reject all / Preferences, closing counts as a refusal, usable from the keyboard, in Italian, English, French, German and Spanish.
+* **Equal buttons.** Accept all / Reject all / Preferences, closing counts as a refusal, usable from the keyboard, in Italian, English, French, German and Spanish: the banner follows the language of the page.
 * **A 🍪 tab to change one's mind**, always visible, plus a link or a shortcode of yours if you prefer (`#spargo-consent`, `[spargo_consent_preferences]`).
 * **First in the page.** On WordPress 6.9 or later the plugin puts the banner script first in `<head>`, above any tag manager pasted into the theme, with the attributes that keep cache and optimisation plugins from deferring it. The scripts that plugins and themes enqueue leave the server already on hold.
 
@@ -68,14 +68,9 @@ Since 1.7.0. The **Summary** tab shows the visits of the month, how many people 
 
 The plugin does not work without a Spargo account: your site's key comes from it. On the settings page, **Create your free account** opens https://app.spargo.tech/attiva-gratis with your site's address, its title and your email already filled in. You choose a password and accept the terms; Spargo opens the account, turns the free plan on (no card), creates your site and brings you back with its key saved. If you already have an account, **I already have an account** signs you in and connects the site the same way.
 
-The free plan covers one site, up to 3,000 visits a month, with every feature above, and it does not expire. Spargo warns you by email at 80% of the allowance. Past the allowance the banner keeps working for 48 hours; then it only allows technical cookies — it stays on the page and keeps blocking, analytics and advertising stay off, and visitors can only acknowledge it — until the count starts again on the 1st of the next month, or until you move to a paid plan (the full banner is back within a minute). Spargo tells you by email and in the app when your site is in that state.
+The free plan covers one site, up to 3,000 visits a month, with the banner, the blocking, the scan of your site and the consent register, and it does not expire. Privacy policy, cookie policy and terms come with the paid plans that include them. Spargo warns you by email at 80% of the allowance. Past the allowance the banner keeps working for 48 hours; then it only allows technical cookies — it stays on the page and keeps blocking, analytics and advertising stay off, and visitors can only acknowledge it — until the count starts again on the 1st of the next month, or until you move to a paid plan (the full banner is back within a minute). Spargo tells you by email and in the app when your site is in that state.
 
 Paid plans start at one site and are never switched off for going over their allowance.
-
-= What it does not do (yet) =
-
-* **Five languages, not all of them.** Italian, English, French, German and Spanish: the banner follows the language of the page. On a page in another language it usually appears in English.
-* **A script that has already started cannot be stopped.** That is why the banner goes first in the page. On WordPress older than 6.9, a tag written by hand in the theme above `wp_head()` starts before it.
 
 == External services ==
 
@@ -118,7 +113,7 @@ Without a management key the plugin never contacts `api.spargo.tech`.
 
 You can also connect it by hand: create the site in Spargo → Cookies and privacy (https://app.spargo.tech/lexai), copy its **site key** — at step 4 «Cookies and banner» → «Installation on the site», the value after `?site=` in the line of code Spargo shows you — paste it on the **Spargo Cookie** page and save. The page tells you whether Spargo recognises it.
 
-If your theme has a tag manager pasted above `wp_head()`, leave "Move the banner script to the very top of <head>" on (it is, by default). It works on WordPress 6.9 or later, through the template output buffer of WordPress.
+If your theme has a tag manager pasted above `wp_head()`, leave "Move the banner script to the very top of <head>" on (it is, by default). It works on WordPress 6.9 or later, through the template output buffer of WordPress. On an older WordPress, move the tag manager below `wp_head()`, so that the banner starts first.
 
 == Frequently Asked Questions ==
 
@@ -148,11 +143,7 @@ In Spargo → Cookies and privacy → your site, step 4 «Cookies and banner» �
 
 = Can it show my privacy and cookie policy? =
 
-Yes, since 1.4.0. In Spargo → Cookies and privacy, open the site with the same address and press «Publish on the site»: at step 3 «Your additions» for the privacy and cookie policy, at step 5 «Terms» for the terms. Then, on the **Spargo Cookie** page, **Create the pages** publishes a Privacy Policy, a Cookie Policy and (if you published them) a Terms and Conditions page, and sets the WordPress privacy policy page. Or put `[spargo_privacy_policy]`, `[spargo_cookie_policy]`, `[spargo_terms]` where you want them. It needs the site's management key, which the connection button sets for you. The free plan includes the privacy and cookie policy for one site.
-
-= Is Spargo Cookie compatible with the IAB TCF? =
-
-Not at the moment. It will come in the future.
+Yes, since 1.4.0. In Spargo → Cookies and privacy, open the site with the same address and press «Publish on the site»: at step 3 «Your additions» for the privacy and cookie policy, at step 5 «Terms» for the terms. Then, on the **Spargo Cookie** page, **Create the pages** publishes a Privacy Policy, a Cookie Policy and (if you published them) a Terms and Conditions page, and sets the WordPress privacy policy page. Or put `[spargo_privacy_policy]`, `[spargo_cookie_policy]`, `[spargo_terms]` where you want them. It needs the site's management key, which the connection button sets for you. The policies come with the paid plans that include them; the free plan is the banner.
 
 = I have Spargo Consent installed. What do I do? =
 
@@ -178,6 +169,7 @@ The plugin's settings and its copy of the policies (the pages it created stay, a
 * **The page is divided into tabs**: Summary, Settings, Banner appearance, Policies. Nothing changed in the options and nothing has to be saved again.
 * **The banner speaks French, German and Spanish** besides Italian and English, and follows the language of the page (this comes from Spargo's server, so it applies to every version of the plugin).
 * Where the plan covers the banner only, the Summary and Policies tabs say so and show the plan that adds the policies.
+
 = 1.6.4 =
 * **NitroPack, WP-Optimize, Breeze and SiteGround Speed Optimizer.** With their options that delay or combine JavaScript, the banner was loaded at the visitor's first interaction, or later than the other scripts. The plugin now keeps its script out of those options by itself, with nothing to set.
 * **Jetpack Boost.** With "Defer Non-Essential JavaScript" on, the banner script stays at the top of the page instead of moving to the bottom.
