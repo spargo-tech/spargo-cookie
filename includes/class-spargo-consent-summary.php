@@ -186,6 +186,8 @@ final class Spargo_Consent_Summary {
 				'max'    => self::int_or_null( isset( $v['max'] ) ? $v['max'] : null ),
 				'state'  => isset( $v['state'] ) ? sanitize_key( (string) $v['state'] ) : 'ok',
 				'resets' => isset( $v['resetsOn'] ) && 1 === preg_match( $date, (string) $v['resetsOn'] ) ? (string) $v['resetsOn'] : '',
+				// Only the free plan stops at its visits: a paid one goes on (since 1.8.0 the page tells them apart).
+				'free'   => ! empty( $v['blocksAtCap'] ),
 			),
 			'choices'    => array(),
 			'categories' => array(),
@@ -223,8 +225,9 @@ final class Spargo_Consent_Summary {
 		$buy = isset( $body['policies']['buy'] ) && is_array( $body['policies']['buy'] ) ? $body['policies']['buy'] : array();
 		if ( isset( $buy['sku'], $buy['priceCents'] ) && 1 === preg_match( self::SKU_PATTERN, (string) $buy['sku'] ) && (int) $buy['priceCents'] > 0 ) {
 			$out['buy'] = array(
-				'sku'   => (string) $buy['sku'],
-				'cents' => (int) $buy['priceCents'],
+				'sku'    => (string) $buy['sku'],
+				'cents'  => (int) $buy['priceCents'],
+				'visits' => (int) self::int_or_null( isset( $buy['visitsMonth'] ) ? $buy['visitsMonth'] : 0 ),
 			);
 		}
 		return $out;
@@ -254,16 +257,6 @@ final class Spargo_Consent_Summary {
 	}
 
 	/**
-	 * The page of the plan that adds the policies.
-	 *
-	 * @param array<string, mixed> $buy `sku` and `cents`.
-	 * @return string
-	 */
-	private static function buy_url( array $buy ) {
-		return Spargo_Consent_Connect::app_url() . '/acquista/' . rawurlencode( $buy['sku'] );
-	}
-
-	/**
 	 * The offer of the policies: only when the plan of the site does not include them and
 	 * Spargo sells them right now. On this plugin's page only.
 	 *
@@ -274,11 +267,18 @@ final class Spargo_Consent_Summary {
 		if ( null === $data || $data['included'] || null === $data['buy'] ) {
 			return false;
 		}
-		$cents = $data['buy']['cents'];
+		$cents  = $data['buy']['cents'];
+		$visits = isset( $data['buy']['visits'] ) ? (int) $data['buy']['visits'] : 0;
 		echo '<section class="spargo-cookie-box spargo-cookie-offer"><div><h2>' . esc_html__( 'Privacy policy and cookie policy', 'spargo-cookie' ) . '</h2>';
-		echo '<p>' . esc_html__( 'The plan of this site covers the banner. With the plan that adds the policies, Spargo writes the privacy policy, the cookie policy and the terms starting from the tools found on your site, and you publish them here. They are drafts to have reviewed by a lawyer.', 'spargo-cookie' ) . '</p></div>';
+		echo '<p>' . esc_html__( 'The plan of this site covers the banner. With the plan that adds the policies, Spargo writes the privacy policy, the cookie policy and the terms starting from the tools found on your site, and you publish them here. They are drafts to have reviewed by a lawyer.', 'spargo-cookie' ) . '</p>';
+		echo '<p>';
+		if ( self::is_free( $data ) && $visits > 0 ) {
+			/* translators: %s: visits a month, e.g. 20,000 */
+			echo esc_html( sprintf( __( 'The visits become %s a month.', 'spargo-cookie' ), number_format_i18n( $visits ) ) ) . ' ';
+		}
+		echo esc_html__( 'You sign in with the Spargo account of this site, pay there and come back here. The banner stays on, with the same settings.', 'spargo-cookie' ) . '</p></div>';
 		printf(
-			'<p class="spargo-cookie-price"><strong>%s</strong> <a class="button button-primary" href="%s" target="_blank" rel="noopener">%s</a></p></section>',
+			'<p class="spargo-cookie-price"><strong>%s</strong> <a class="button button-primary" href="%s">%s</a></p></section>',
 			esc_html(
 				sprintf(
 					/* translators: %s: price in euros, e.g. 5 */
@@ -286,10 +286,20 @@ final class Spargo_Consent_Summary {
 					number_format_i18n( $cents / 100, 0 === $cents % 100 ? 0 : 2 )
 				)
 			),
-			esc_url( self::buy_url( $data['buy'] ) ),
-			esc_html__( 'Add the policies', 'spargo-cookie' )
+			esc_url( Spargo_Consent_Connect::upgrade_url( $data['buy']['sku'] ) ),
+			self::is_free( $data ) ? esc_html__( 'Move to the paid plan', 'spargo-cookie' ) : esc_html__( 'Add the policies', 'spargo-cookie' )
 		);
 		return true;
+	}
+
+	/**
+	 * Whether the site is on the free plan. A copy kept by an older version does not say it.
+	 *
+	 * @param array<string, mixed> $data Figures.
+	 * @return bool
+	 */
+	private static function is_free( array $data ) {
+		return ! empty( $data['visits']['free'] );
 	}
 
 	/**
@@ -389,12 +399,18 @@ final class Spargo_Consent_Summary {
 	}
 
 	/**
-	 * The notice when the free visits are finished, or ''.
+	 * The notice when the visits of the free plan are finishing or finished, or ''.
 	 *
 	 * @param array<string, mixed> $v Visits.
 	 * @return string
 	 */
 	private static function visits_warning( array $v ) {
+		if ( empty( $v['free'] ) ) {
+			return '';
+		}
+		if ( 'warn80' === $v['state'] ) {
+			return __( 'More than 80% of the visits of the free plan are used. When they are finished, the banner works as usual for 48 hours, then it allows technical cookies only until the count starts again.', 'spargo-cookie' );
+		}
 		if ( 'grace' === $v['state'] ) {
 			return __( 'The visits of the free plan are finished. The banner works as usual for 48 hours from when they ran out, then it allows technical cookies only until the count starts again.', 'spargo-cookie' );
 		}
@@ -414,7 +430,13 @@ final class Spargo_Consent_Summary {
 		$c       = $d['choices'];
 		$warning = self::visits_warning( $v );
 		if ( '' !== $warning ) {
-			echo '<div class="notice notice-warning inline"><p>' . esc_html( $warning ) . ' <a href="' . esc_url( Spargo_Consent_Connect::app_url() . '/lexai' ) . '" target="_blank" rel="noopener">' . esc_html__( 'Open Spargo', 'spargo-cookie' ) . '</a></p></div>';
+			echo '<div class="notice notice-warning inline"><p>' . esc_html( $warning ) . ' ';
+			if ( null !== $d['buy'] ) {
+				echo '<a href="' . esc_url( Spargo_Consent_Connect::upgrade_url( $d['buy']['sku'] ) ) . '">' . esc_html__( 'Move to the paid plan', 'spargo-cookie' ) . '</a>';
+			} else {
+				echo '<a href="' . esc_url( Spargo_Consent_Connect::app_url() . '/lexai' ) . '" target="_blank" rel="noopener">' . esc_html__( 'Open Spargo', 'spargo-cookie' ) . '</a>';
+			}
+			echo '</p></div>';
 		}
 		echo '<div class="spargo-cookie-figures">';
 		echo '<div><span>' . esc_html__( 'Visits this month', 'spargo-cookie' ) . '</span><strong>' . esc_html( number_format_i18n( $v['used'] ) ) . '</strong>';

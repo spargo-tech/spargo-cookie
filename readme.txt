@@ -4,7 +4,7 @@ Tags: cookie banner, cookie consent, gdpr, consent mode, privacy policy
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.7.0
+Stable tag: 1.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -164,6 +164,11 @@ The plugin's settings and its copy of the policies (the pages it created stay, a
 
 == Changelog ==
 
+= 1.8.0 =
+* **From the free plan to the paid one, starting from here.** The button in the Summary and Policies tabs opens Spargo, asks for the account this site is connected to, checks that the site is there before any payment and brings you back here when it is done. The banner stays on, with the same key and settings.
+* The Summary tab also warns when more than 80% of the free visits are used, and the notices about the visits lead to the paid plan.
+* A site on a paid plan that goes over its visits is no longer told that its free visits are finished.
+
 = 1.7.0 =
 * **Your figures inside WordPress.** The Spargo Cookie page now opens on a **Summary**: visits of the month, choices made in the banner, how many people accept or refuse, day by day over 7, 30 or 90 days, what they allow and the tools found on the site. A box on the dashboard shows the main three. It needs the management key, which the connection with Spargo brings by itself.
 * **The page is divided into tabs**: Summary, Settings, Banner appearance, Policies. Nothing changed in the options and nothing has to be saved again.
@@ -238,6 +243,9 @@ The plugin's settings and its copy of the policies (the pages it created stay, a
 * First release: banner script first in <head> (output-buffer relocation), PixelYourSite consent filters, WP Consent API bridge, "Cookie preferences" link and shortcode, site-key check.
 
 == Upgrade Notice ==
+
+= 1.8.0 =
+A clearer way from the free plan to the paid one, from the Summary and Policies tabs. Nothing to save again.
 
 = 1.7.0 =
 Visits, consents and refusals on a page of your WordPress admin, with a box on the dashboard. The settings are where they were, in their own tab.

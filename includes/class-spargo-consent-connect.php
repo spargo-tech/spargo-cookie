@@ -36,6 +36,11 @@ if ( ! defined( 'ABSPATH' ) ) {
  * of a connection that went through, and only after Spargo has accepted it for this
  * site. Without it the plugin works as before; the appearance section stays closed.
  *
+ * The paid plan (1.8.0). The same way out, with the plan (`compra`) and the site key
+ * (`chiave`): Spargo checks that the site belongs to the account that signs in BEFORE the
+ * payment, and afterwards brings the browser back to the Summary tab. Nothing about the
+ * payment travels through this site.
+ *
  * The parameter names are a contract with Spargo's page (`apps/web/src/lib/collega-wordpress.ts`
  * in the Spargo repository): a test there reads both files and fails if they drift apart.
  */
@@ -105,6 +110,26 @@ final class Spargo_Consent_Connect {
 	}
 
 	/**
+	 * The address behind the buttons that open the paid plan for this site.
+	 *
+	 * @param string $sku Plan, as Spargo names it.
+	 * @return string URL, escaped for HTML by wp_nonce_url().
+	 */
+	public static function upgrade_url( $sku ) {
+		return wp_nonce_url(
+			add_query_arg(
+				array(
+					'action' => self::ACTION,
+					'mode'   => 'signin',
+					'plan'   => $sku,
+				),
+				admin_url( 'admin-post.php' )
+			),
+			self::ACTION
+		);
+	}
+
+	/**
 	 * The button was clicked: token, then off to Spargo.
 	 */
 	public static function handle_start() {
@@ -126,6 +151,19 @@ final class Spargo_Consent_Connect {
 			),
 			admin_url( 'admin.php' )
 		);
+		$plan = isset( $_GET['plan'] ) ? sanitize_key( wp_unslash( $_GET['plan'] ) ) : '';
+		if ( 1 !== preg_match( Spargo_Consent_Summary::SKU_PATTERN, $plan ) ) {
+			$plan = '';
+		} else {
+			// After the payment: ask Spargo again, so the page shows the new plan at once.
+			$return = add_query_arg(
+				array(
+					'action'   => Spargo_Consent_Summary::REFRESH_ACTION,
+					'_wpnonce' => wp_create_nonce( Spargo_Consent_Summary::REFRESH_ACTION ),
+				),
+				admin_url( 'admin-post.php' )
+			);
+		}
 		$data = array(
 			'da'      => 'wordpress',
 			'sito'    => home_url( '/' ),
@@ -134,6 +172,8 @@ final class Spargo_Consent_Connect {
 			'ritorno' => $return,
 			'stato'   => $state,
 			'modo'    => 'signin' === $mode ? 'accedi' : 'crea',
+			'compra'  => $plan,
+			'chiave'  => '' === $plan ? '' : Spargo_Consent_Settings::site_key(),
 		);
 
 		add_filter( 'allowed_redirect_hosts', array( __CLASS__, 'allow_app_host' ) );

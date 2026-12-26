@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Spargo Cookie 1.7.0\n"
+"Project-Id-Version: Spargo Cookie 1.8.0\n"
 "Report-Msgid-Bugs-To: https://spargo.tech\n"
 "Language: it_IT\n"
 "MIME-Version: 1.0\n"
@@ -272,6 +272,18 @@ msgstr "Piano gratuito esaurito: %1$s visite su %2$s questo mese. Sulle tue pagi
 
 msgid "Free plan used up for this month: on your pages NO banner is shown and NOTHING is blocked. The count starts again on the 1st of next month; to turn the banner back on now, move to a paid plan in %s."
 msgstr "Piano gratuito esaurito per questo mese: sulle tue pagine NON compare nessun banner e NON viene bloccato niente. Il conteggio riparte il primo del mese prossimo; per riaccendere subito il banner passa a un piano a pagamento in %s."
+
+msgid "Move to the paid plan"
+msgstr "Passa al piano a pagamento"
+
+msgid "The visits become %s a month."
+msgstr "Le visite diventano %s al mese."
+
+msgid "You sign in with the Spargo account of this site, pay there and come back here. The banner stays on, with the same settings."
+msgstr "Entri con l'account Spargo di questo sito, paghi lì e torni qui. Il banner resta acceso, con le stesse impostazioni."
+
+msgid "More than 80% of the visits of the free plan are used. When they are finished, the banner works as usual for 48 hours, then it allows technical cookies only until the count starts again."
+msgstr "Hai usato più dell'80% delle visite del piano gratuito. Quando finiscono, il banner funziona come sempre per 48 ore, poi lascia passare solo i cookie tecnici finché il conto non riparte."
 
 msgid "WooCommerce is active: its order-attribution cookies (sbjs_*) wait for marketing consent too, with no other plugin needed."
 msgstr "WooCommerce è attivo: anche i suoi cookie di attribuzione degli ordini (sbjs_*) aspettano il consenso al marketing, senza bisogno di altri plugin."

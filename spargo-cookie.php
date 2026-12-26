@@ -3,7 +3,7 @@
  * Plugin Name:       Spargo Cookie
  * Plugin URI:        https://spargosuite.com/prodotti/consent
  * Description:       Cookie banner that holds trackers until the visitor chooses (scripts, iframes, pixels, cookies), with Google Consent Mode v2 and a tamper-evident consent register, plus the privacy and cookie policy written in Spargo on your own pages. Connects your WordPress site to Spargo with one key. Needs a Spargo account: free for one site.
- * Version:           1.7.0
+ * Version:           1.8.0
  * Requires at least: 6.6
  * Requires PHP:      7.4
  * Author:            Spargo
@@ -76,7 +76,7 @@ if ( defined( 'SPARGO_CONSENT_FILE' ) ) {
 	return;
 }
 
-define( 'SPARGO_CONSENT_VERSION', '1.7.0' );
+define( 'SPARGO_CONSENT_VERSION', '1.8.0' );
 define( 'SPARGO_CONSENT_FILE', __FILE__ );
 define( 'SPARGO_CONSENT_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SPARGO_CONSENT_OPTION', 'spargo_consent_settings' );
