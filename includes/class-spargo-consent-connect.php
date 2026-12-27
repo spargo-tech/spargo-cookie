@@ -82,7 +82,7 @@ final class Spargo_Consent_Connect {
 		/**
 		 * Filters the origin of the Spargo app (staging/dev).
 		 *
-		 * @param string $base Origin, e.g. https://app.spargo.tech
+		 * @param string $base Origin, e.g. https://app.spargosuite.com
 		 */
 		$base = apply_filters( 'spargo_consent_app_url', $base );
 		$base = esc_url_raw( (string) $base, array( 'https', 'http' ) );

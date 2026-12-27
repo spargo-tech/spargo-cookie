@@ -115,7 +115,7 @@ final class Spargo_Consent_Settings {
 		/**
 		 * Filters the origin of the CMP worker (staging/dev).
 		 *
-		 * @param string $base Origin, e.g. https://consent.spargo.tech
+		 * @param string $base Origin, e.g. https://consent.spargosuite.com
 		 */
 		$base = apply_filters( 'spargo_consent_base_url', $base );
 		$base = esc_url_raw( (string) $base, array( 'https', 'http' ) );

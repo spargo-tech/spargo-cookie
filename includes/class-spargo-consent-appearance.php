@@ -42,7 +42,7 @@ final class Spargo_Consent_Appearance {
 		/**
 		 * Filters the origin of the Spargo API (staging/dev).
 		 *
-		 * @param string $base Origin, e.g. https://api.spargo.tech
+		 * @param string $base Origin, e.g. https://api.spargosuite.com
 		 */
 		$base = apply_filters( 'spargo_consent_api_url', $base );
 		$base = esc_url_raw( (string) $base, array( 'https', 'http' ) );

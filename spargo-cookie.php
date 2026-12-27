@@ -3,7 +3,7 @@
  * Plugin Name:       Spargo Cookie
  * Plugin URI:        https://spargosuite.com/prodotti/consent
  * Description:       Cookie banner that holds trackers until the visitor chooses (scripts, iframes, pixels, cookies), with Google Consent Mode v2 and a tamper-evident consent register, plus the privacy and cookie policy written in Spargo on your own pages. Connects your WordPress site to Spargo with one key. Needs a Spargo account: free for one site.
- * Version:           1.8.0
+ * Version:           1.8.1
  * Requires at least: 6.6
  * Requires PHP:      7.4
  * Author:            Spargo
@@ -76,16 +76,16 @@ if ( defined( 'SPARGO_CONSENT_FILE' ) ) {
 	return;
 }
 
-define( 'SPARGO_CONSENT_VERSION', '1.8.0' );
+define( 'SPARGO_CONSENT_VERSION', '1.8.1' );
 define( 'SPARGO_CONSENT_FILE', __FILE__ );
 define( 'SPARGO_CONSENT_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SPARGO_CONSENT_OPTION', 'spargo_consent_settings' );
 /** The CMP worker that serves the banner. Override for staging/dev with the constant SPARGO_CONSENT_BASE_URL in wp-config.php or the filter `spargo_consent_base_url`. */
-define( 'SPARGO_CONSENT_DEFAULT_BASE_URL', 'https://consent.spargo.tech' );
+define( 'SPARGO_CONSENT_DEFAULT_BASE_URL', 'https://consent.spargosuite.com' );
 /** The Spargo API, used only with a management key (banner appearance, published policies, figures of the site). Override with the constant SPARGO_CONSENT_API_URL or the filter `spargo_consent_api_url`. */
-define( 'SPARGO_CONSENT_DEFAULT_API_URL', 'https://api.spargo.tech' );
+define( 'SPARGO_CONSENT_DEFAULT_API_URL', 'https://api.spargosuite.com' );
 /** The Spargo app, opened in the administrator's browser by "Create your free account" and by the links to the account. Override with the constant SPARGO_CONSENT_APP_URL or the filter `spargo_consent_app_url`. */
-define( 'SPARGO_CONSENT_DEFAULT_APP_URL', 'https://app.spargo.tech' );
+define( 'SPARGO_CONSENT_DEFAULT_APP_URL', 'https://app.spargosuite.com' );
 
 require_once SPARGO_CONSENT_DIR . 'includes/class-spargo-consent-settings.php';
 require_once SPARGO_CONSENT_DIR . 'includes/class-spargo-consent-status.php';

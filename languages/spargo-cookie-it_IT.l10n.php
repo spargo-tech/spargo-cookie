@@ -3,7 +3,7 @@ return array(
 	'domain' => 'spargo-cookie',
 	'language' => 'it_IT',
 	'plural-forms' => 'nplurals=2; plural=n != 1;',
-	'project-id-version' => 'Spargo Cookie 1.8.0',
+	'project-id-version' => 'Spargo Cookie 1.8.1',
 	'x-generator' => 'spargo wp-plugin.mjs',
 	'messages' => array(
 		'Spargo Cookie' => 'Spargo Cookie',
